@@ -1,0 +1,16 @@
+{
+  "area": "NO5",
+  "timezone": "Europe/Oslo",
+  "first_delivery": "2025-04-01",
+  "last_delivery": "2025-09-30",
+  "strategy_spec_sha256": "757faae1483c908f02bdefab44daced2f63a7bc9ef1c37e8850692ce0c6260fa",
+  "snapshot_manifest_sha256": "3ae8912593a62c27743fd7047353c8685d39c256102513052d2ba51c0e93441d",
+  "source_hours": 4583,
+  "scored_hours": 4392,
+  "currency": "NOK/MWh",
+  "price_source": "https://www.hvakosterstrommen.no/strompris-api",
+  "python": "3.14.0",
+  "scipy": "1.18.1",
+  "solver": "linprog HiGHS, chronological columns, native ties, dual tolerance 1e-9",
+  "verification": "Physical replay and independent integer dynamic program after settlement"
+}

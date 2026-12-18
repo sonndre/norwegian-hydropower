@@ -1,0 +1,40 @@
+name: Verify hydropower
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Reconcile the public ledgers without dependencies
+        run: python -S verify_portfolio.py
+      - name: Check the browser calculations and keyboard controls
+        run: |
+          node --check hydropower/showcase/view.js
+          node --check hydropower/dependence/view.js
+          node tests/test_showcase_browser.cjs
+          node tests/test_pairing_browser.cjs
+      - name: Install the locked Python environment
+        run: |
+          python -m pip install uv==0.11.28
+          uv sync --locked --python 3.14
+      - name: Run the solver and offline tests
+        run: |
+          uv run --locked --offline ruff check .
+          uv run --locked --offline ruff format --check .
+          uv run --locked --offline python -m unittest discover
+          uv run --locked --offline python -m hydropower demo
+          uv run --locked --offline python -m hydropower inflow
+          uv run --locked --offline python -m hydropower.showcase
+          cmp docs/index.html build/showcase/index.html

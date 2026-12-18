@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Hydropower · Inflow lab</title>
+<style>
+:root {
+  --ink:#102f49; --muted:#50677a; --rule:#d9e3ea; --blue:#2459ac; --green:#007467; --rust:#a23d16;
+  color:var(--ink); background:#f3f7fa; font:16px/1.45 "Segoe UI",system-ui,sans-serif; font-variant-numeric:tabular-nums;
+}
+* { box-sizing:border-box }
+body,p,h1,h2,h3 { margin:0 }
+main,nav { width:min(1120px,92%); margin:auto }
+header { background:white; border-bottom:1px solid var(--rule) }
+nav,.row,.brand,.slider,.actions { display:flex; align-items:center; gap:10px }
+.row,nav { justify-content:space-between }
+nav { padding:12px 0 }
+.brand { font-size:18px; font-weight:700; letter-spacing:-.02em }
+.brand span,small,.note { font-size:14px; color:var(--muted); font-weight:400; letter-spacing:0 }
+h1 { font-size:clamp(30px,3.7vw,43px); line-height:1.12; letter-spacing:-.045em; margin:7px 0 10px }
+h2,h3 { font-size:20px; letter-spacing:-.025em }
+h3 { font-size:18px }
+.intro { margin:30px 0 22px }
+.intro p { max-width:830px; color:var(--muted); font-size:17px }
+.step { font-size:12px; letter-spacing:.12em; color:var(--green); text-transform:uppercase; font-weight:750 }
+.panel,details { border:1px solid var(--rule); border-radius:15px; background:white; overflow:hidden }
+.padded,details { padding:clamp(16px,2vw,24px) }
+.layout,.cases { display:grid; gap:16px; grid-template-columns:1fr 1fr }
+.actions { margin:14px 0 18px; gap:8px }
+button {
+  border:1px solid #c0d0dc; background:white; color:var(--ink); border-radius:8px;
+  padding:9px 13px; font:600 14px/1.25 "Segoe UI",system-ui,sans-serif; cursor:pointer; min-height:38px;
+}
+.actions button { flex:1 }
+button[aria-pressed=true],button:hover:enabled { background:#eaf3ff; color:#174d96; border-color:var(--blue) }
+button[aria-pressed=true] { box-shadow:inset 0 0 0 1px var(--blue) }
+button:disabled { opacity:.4; cursor:default }
+:focus-visible { outline:3px solid #3887ce; outline-offset:3px }
+label,.mode { font-size:15px; font-weight:600 }
+output { color:var(--blue); font-weight:700 }
+.slider { margin:4px 0 10px }
+.slider button { padding:4px; width:36px; min-height:33px; font-size:18px }
+input[type=range] { margin:0; accent-color:var(--blue); height:28px; width:100%; min-width:0; cursor:pointer }
+.probability { border-top:1px solid var(--rule); padding-top:13px; margin-top:16px }
+#dry { accent-color:var(--rust) }
+#weights { display:flex; justify-content:space-between; font-size:14px; font-weight:650; gap:6px }
+.result { background:var(--ink); color:white }
+.result .step { color:#8ae3d4 }
+.result span { color:#d7e8f4; font-size:14px }
+#total { font-size:38px; font-weight:680; line-height:1.3; letter-spacing:-.04em; margin:5px 0 11px }
+#parts { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; border-top:1px solid #416077; padding-top:12px }
+#parts b { font-size:18px; display:block; color:white }
+table { border-collapse:collapse; width:100%; text-align:right; font-size:14px }
+th,td { padding:7px 4px; border-bottom:1px solid #e4ecf1; white-space:nowrap }
+th:first-child { text-align:left }
+th { font-weight:550 }
+thead th { font-size:13px; color:var(--muted) }
+tr:last-child td,tbody tr:last-child th { border-bottom:0 }
+.active { background:#ecf4ff; color:#164583; font-weight:650 }
+#lesson { margin-top:12px; font-size:14px; color:var(--muted) }
+.flow { margin:28px 0 14px }
+.flow p { margin-top:4px; color:var(--muted); max-width:970px }
+.cases { grid-template-columns:repeat(3,1fr) }
+.case-title { color:var(--tone); font-weight:650 }
+.net { font-size:26px; font-weight:690; letter-spacing:-.035em; margin:8px 0 0 }
+.cost { color:var(--rust) }
+.contribution { color:var(--muted); font-size:14px; margin-bottom:10px }
+.stock { background:#e5eff5; height:5px; border-radius:5px; margin-top:5px; overflow:hidden }
+.stock i { display:block; height:100%; background:var(--tone) }
+.case th { font-weight:450 }
+.case td { width:25% }
+.case tr:last-child { font-weight:700; color:var(--tone) }
+details { margin:18px 0 8px }
+summary { cursor:pointer; font-weight:650 }
+details .layout { margin-top:14px; align-items:start }
+details p { font-size:14px; color:var(--muted); margin-top:8px }
+footer { padding:13px 0 26px; font-size:13px; color:var(--muted) }
+@media(max-width:920px) {
+  main,nav { width:min(660px,92%) }
+  .layout,.cases { grid-template-columns:1fr }
+}
+@media(max-width:510px) {
+  .brand { font-size:16px }
+  .brand span { display:none }
+  #weights,.result span,thead th { font-size:12px }
+  #parts b { font-size:16px }
+  button { font-size:13px; padding:8px }
+  td,th { font-size:13px; padding:7px 2px }
+  h2 { font-size:18px }
+  .intro p,.flow p { font-size:15px }
+  .mode { font-size:13px }
+}
+</style>
+</head>
+<body>
+<header><nav aria-label="Lab controls">
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="8" fill="#102f49"/>
+      <path d="M5 15l8-8 4 4 3-3 9 9" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M5 19q6-3 12 0t12 0M5 24q6-3 12 0t12 0" fill="none" stroke="#70e6cf" stroke-width="2"/>
+    </svg>
+    Hydropower <span>/ Inflow lab</span>
+  </div>
+  <button id="reset">Reset example</button>
+</nav></header>
+<main>
+  <noscript>This offline demonstration requires JavaScript.</noscript>
+  <div class="intro">
+    <div class="step">Hypothetical reservoir · Two hours</div>
+    <h1>How much power would you promise?</h1>
+    <p>Choose two hourly sales before you know how much water will arrive. A shortfall costs more to buy back than you earned on the original sale.</p>
+  </div>
+  <section class="layout" aria-label="Commitments and expected settlement">
+    <div class="panel padded">
+      <div class="row"><h2>1 &nbsp; Commit before inflow is known</h2></div>
+      <div class="actions">
+        <button id="mean" aria-pressed="true">Mean inflow plan</button>
+        <button id="optimal" aria-pressed="false">Stochastic optimum</button>
+      </div>
+      <div id="controls"></div>
+      <div class="probability">
+        <div class="row"><label for="dry">Dry probability</label><output for="dry" id="dryValue"></output></div>
+        <input id="dry" type="range" min="0" max="100" step="1" value="25" aria-describedby="weights">
+        <div id="weights"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="result padded">
+        <div class="row"><div class="step">Expected settlement</div><span id="mode"></span></div>
+        <div id="total" aria-live="polite"></div>
+        <div id="parts"></div>
+      </div>
+      <div class="padded">
+        <table aria-label="Reference commitments and expected settlement">
+          <thead><tr><th>Plan</th><th>H1 MWh</th><th>H2 MWh</th><th>NOK</th></tr></thead>
+          <tbody id="benchmarks"></tbody>
+        </table>
+        <p id="lesson"></p>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="outcomes">
+    <div class="flow">
+      <h2 id="outcomes">2 &nbsp; See the inflow, then dispatch</h2>
+      <p>Both hours of inflow are revealed before generation starts. Your sales stay fixed in every scenario. Each path starts and ends with 1 MWh in a 2 MWh reservoir.</p>
+    </div>
+    <div class="cases" id="cases"></div>
+  </section>
+  <details>
+    <summary>Prices, water balance and settlement rules</summary>
+    <div class="layout">
+      <div>
+        <table aria-label="Synthetic settlement prices in NOK per MWh">
+          <thead><tr><th>NOK per MWh</th><th>Hour 1</th><th>Hour 2</th></tr></thead>
+          <tbody>
+            <tr><th>Committed sale</th><td>50</td><td>100</td></tr>
+            <tr><th>Sell excess</th><td>30</td><td>80</td></tr>
+            <tr><th>Buy shortfall</th><td>100</td><td>180</td></tr>
+          </tbody>
+        </table>
+        <p>Hourly settlement equals the committed sale plus excess sales minus the cost of buying any shortfall. Expected settlement weights each scenario by its probability. Normal is always twice as likely as Wet when the remaining probability is positive.</p>
+        <p>Amounts are rounded for display only. Probability calculations use the exact 2 to 1 ratio.</p>
+      </div>
+      <div>
+        <p><b>Mean inflow</b> plans against average water arrivals. <b>Stochastic</b> chooses a single pair of sales that maximizes expected settlement across all three paths. <b>Perfect information</b> lets sales change with the realized inflow and serves only as an upper bound.</p>
+        <p>Stock after each hour equals opening stock plus inflow minus generation and bypass. Water is measured in MWh of potential energy. The turbine can generate up to 2 MW. Up to 1 MWh per hour can pass around the turbine.</p>
+        <p>In Dry and Normal, covering hour 2 shortfalls is worth the most, followed by covering hour 1. Any extra water earns more in hour 2. In Wet, full generation and 1 MWh of bypass in hour 2 restore the required final stock.</p>
+      </div>
+    </div>
+  </details>
+  <footer>Synthetic two-price settlement model · Illustrative prices and probabilities · No live trading or market data</footer>
+</main>
+<script type="application/json" id="plans">/* PLANS */</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const plans = JSON.parse($("plans").textContent);
+const paths = [
+  {name:"Dry", colour:"var(--rust)", water:[0,100]},
+  {name:"Normal", colour:"var(--green)", water:[100,100]},
+  {name:"Wet", colour:"var(--blue)", water:[100,400]}
+];
+const quantity = value => (value / 100).toFixed(2);
+const pct = weight => Number((weight / 3).toFixed(2)) + "%";
+const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + quantity(Math.abs(n));
+const names = {mean:"Mean inflow",optimal:"Stochastic",manual:"Manual plan"};
+let mode, q;
+
+// Physical quantities are hundredths of a MWh. All scenario cash is in øre.
+function dispatch([a,b], path) {
+  const energy = path.water[0] + path.water[1];
+  const wet = energy === 500;
+  const first = wet ? 200 : Math.min(a, Math.max(0, energy - b));
+  const generation = [first, wet ? 200 : energy - first];
+  const bypass = [0, wet ? 100 : 0];
+  let stock = 100;
+  const hours = [a,b].map((sale,i) => {
+    const g = generation[i], inflow = path.water[i];
+    stock += inflow - g - bypass[i];
+    const short = Math.max(sale - g, 0), extra = Math.max(g - sale, 0);
+    const cost = short * [100,180][i], revenue = extra * [30,80][i];
+    const net = sale * [50,100][i] + revenue - cost;
+    return {inflow, g, bypass:bypass[i], stock, short, extra, cost, revenue, net};
+  });
+  return {hours, net:hours[0].net + hours[1].net};
+}
+
+function card(path, result, weight) {
+  function row(title, key, showStock = false) {
+    const cells = result.hours.map(h => {
+      const bar = showStock ? `<div class="stock"><i style="width:${h.stock/2}%"></i></div>` : "";
+      return `<td>${quantity(h[key])}${bar}</td>`;
+    });
+    return `<tr><th scope="row">${title}</th>${cells.join("")}</tr>`;
+  }
+  return `<article class="panel case padded" style="--tone:${path.colour}">
+    <div class="row case-title"><h3>${path.name}</h3>${pct(weight)}</div>
+    <p class="net ${result.net < 0 ? "cost" : ""}">${quantity(result.net)} NOK</p>
+    <p class="contribution">Weighted contribution &nbsp; ${signed(weight * result.net / 300)} NOK</p>
+    <table aria-label="${path.name} path, energy in MWh and cash in NOK">
+      <thead><tr><th>MWh</th><th>Hour 1</th><th>Hour 2</th></tr></thead>
+      <tbody>
+        ${row("Inflow","inflow")}
+        ${row("Generated","g")}
+        ${row("Bypass","bypass")}
+        ${row("End stock","stock",true)}
+        ${row("Excess sold","extra")}
+        ${row("Shortfall bought","short")}
+        ${row("Buy cost · NOK","cost")}
+        ${row("Net · NOK","net")}
+      </tbody>
+    </table>
+  </article>`;
+}
+
+function render() {
+  const p = Number($("dry").value), plan = plans[p];
+  // Weights sum to 300 to keep the Normal:Wet ratio exact for every slider position.
+  const weights = [3*p, 2*(100-p), 100-p];
+  $("dryValue").textContent = p + "%";
+  $("dry").setAttribute("aria-valuetext", p + "%");
+  $("weights").innerHTML = paths.map((s,i) =>
+    `<span style="color:${s.colour}">${s.name} ${pct(weights[i])}</span>`).join("");
+  if (mode !== "manual") q = plan[mode].map(v => Math.round(100*v));
+  $("mode").textContent = names[mode];
+  for (const key of ["mean","optimal"]) $(key).setAttribute("aria-pressed", mode === key);
+  q.forEach((sale,i) => {
+    $("q"+i).value = sale;
+    $("q"+i).setAttribute("aria-valuetext", quantity(sale) + " MWh");
+    $("value"+i).textContent = quantity(sale) + " MWh";
+    $("minus"+i).disabled = sale === 0;
+    $("plus"+i).disabled = sale === 200;
+  });
+
+  const results = paths.map(path => dispatch(q, path));
+  const expected = key => results.reduce((acc, r, i) =>
+    acc + weights[i] * (r.hours[0][key] + r.hours[1][key]), 0) / 300;
+  const net = expected("net");
+  $("total").textContent = quantity(net) + " NOK";
+  $("parts").innerHTML = [
+    ["Committed",quantity(q[0]*50 + q[1]*100)],
+    ["Excess sales",signed(expected("revenue"))],
+    ["Shortfall cost",signed(-expected("cost"))]
+  ].map(([label,value]) => `<span>${label}<b>${value}</b></span>`).join("");
+  $("benchmarks").innerHTML = ["mean","optimal"].map(k =>
+    `<tr class="${mode === k ? "active" : ""}"><th scope="row">${names[k]}</th>
+     <td>${plan[k][0].toFixed(2)}</td><td>${plan[k][1].toFixed(2)}</td>
+     <td>${plan[k+"_nok"].toFixed(2)}</td></tr>`).join("") +
+    `<tr><th scope="row">Perfect info</th><td colspan="2">Varies by path</td><td>${plan.perfect_nok.toFixed(2)}</td></tr>`;
+  const gap = Math.max(0, 100*plan.optimal_nok - net);
+  const hint = p === 20 ? "At 20% Dry, any hour 2 commitment from 1 to 2 MWh is optimal when hour 1 is zero."
+    : "Perfect information lets you see the inflow before committing. It is an upper bound.";
+  $("lesson").textContent = (gap < 1e-6 ? "Your plan is optimal in expectation. "
+    : "Your plan is " + quantity(gap) + " NOK below the optimum in expectation. ") + hint;
+  $("cases").innerHTML = paths.map((s,i) => card(s,results[i],weights[i])).join("");
+}
+
+function choose(key) { mode = key; render(); }
+function manual(i, value) { q[i] = Math.min(200, Math.max(0,value)); choose("manual"); }
+$("controls").innerHTML = [0,1].map(i => `
+  <div class="row">
+    <label for="q${i}">Hour ${i+1} <small>· ${[50,100][i]} NOK/MWh</small></label>
+    <output id="value${i}" for="q${i}"></output>
+  </div>
+  <div class="slider">
+    <button id="minus${i}" aria-label="Decrease hour ${i+1} by 0.1 MWh">−</button>
+    <input id="q${i}" type="range" min="0" max="200" step="1">
+    <button id="plus${i}" aria-label="Increase hour ${i+1} by 0.1 MWh">+</button>
+  </div>`).join("");
+for (const i of [0,1]) {
+  $("q"+i).oninput = event => manual(i, Number(event.target.value));
+  $("minus"+i).onclick = () => manual(i,q[i]-10);
+  $("plus"+i).onclick = () => manual(i,q[i]+10);
+}
+$("mean").onclick = () => choose("mean");
+$("optimal").onclick = () => choose("optimal");
+$("dry").oninput = render;
+$("reset").onclick = () => { $("dry").value = 25; choose("mean"); };
+$("reset").onclick();
+</script>
+</body>
+</html>

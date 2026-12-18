@@ -1,0 +1,19 @@
+{
+  "id": "no3-dependence-v1",
+  "frozen_oslo": "2026-12-18",
+  "question": "With exactly the same 14 quotes at every hour, does preserving whole historical revisions improve the next forecast's hourly spreads or simulated gross sales relative to rearranging the paths?",
+  "area": "NO3",
+  "calendar": "Europe/Oslo",
+  "history": ["2025-03-31", "2025-05-18"],
+  "test": ["2025-05-19", "2025-09-28"],
+  "selection": "First Monday after the spring clock change, seven complete history weeks, then all 19 complete weeks through September. Ordinary 24-hour days. Earlier NO3 archive ends 23 March 2025. NO5 was studied on overlapping dates. No selection by price and no missing day replacement.",
+  "source": "https://www.hvakosterstrommen.no/strompris-api",
+  "chronology": "Freeze this protocol before retrieving either NO3 window. Only history may be loaded to save opening schedules and code digests before delivery retrieval. Use previously unseen local test prices once. Local receipts and UTC capture times, no claim of external timestamp certification. No 2026 prices.",
+  "reference_receipt_sha256": "40ab3612e92f353f18a890aaf2fe42c45ace1b53094b6751ffff2525653aa36a",
+  "decision": "Unchanged no3-water-v1 code for Scenario, Mean, Fixed and full-window hindsight. Same 49-day rolling history, D-1 11:45 issue, one common schedule on D, adaptive D+1 ending at 16 MWh. Smallest optimal stock, preserve optimal target intervals and tie cash bounds. Last day returns to 16. Teach with 10 MW, 32 MWh storage, 4 MW constant inflow and 16 MWh initial. Every policy sells 12768 MWh. Only implemented D earns sales.",
+  "shuffled": "Same stochastic controller on its own carried stock. For each issue indexed by the delivery day D of the first schedule, independently reorder the 14 quotes in each D+1 column h. For h=0,...,23 sort source indices j=0,...,13 by ascending SHA-256 digest of ASCII no3-dependence-v1|D|h|j with ISO D and unpadded integers. Break ties by ascending j. Assign sorted inputs to output branches 0,...,13. One fixed reproducible shuffle, no seed tuning or claim of statistical independence.",
+  "forecast_primary": "Mean variogram score of order 1 over 132 updates to the next one-day Blend. For each unordered pair h<k of the 24 hours take the squared difference between the absolute updated forecast spread and the mean of the 14 absolute scenario spreads in NOK/MWh. Equal weights 1/276. Report each score and Scenario minus Shuffled, lower better. Require equal hourly multisets and identical hourly empirical CRPS across all 3168 hours. No realized prices as target.",
+  "economic_primary": "Scenario minus Shuffled total realized gross NOK over 133 days. Keep every gain, loss and tie. Compare own carried stocks, require equal endpoints, report per MWh, tied-schedule bounds and contiguous periods split on first return to equal stocks. Show largest loss and gain, earliest on ties. Fixed at 4 MWh, Mean and hindsight for context. No independence or profit claim.",
+  "secondary": "At each nonfinal origin re-evaluate the Shuffled target from Scenario's opening stock. Count paired differences. For competing optima use each policy's smallest target. Hold the first-day forecast fixed and reprice the second day to the next issued Blend, reoptimizing to 16 MWh. Report positive, negative and zero differences on disagreements. Show the earliest largest target gap. Never add overlapping plan values to sales.",
+  "limits": "Synthetic hourly plant, no costs, ramps, imbalances, varying inflow or seasonal water value. One observed price area and one permutation benchmark. Historical prices. No parameter changes on this sample."
+}

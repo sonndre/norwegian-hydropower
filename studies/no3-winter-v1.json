@@ -1,0 +1,21 @@
+{
+  "id": "no3-winter-v1",
+  "frozen_oslo": "2026-12-18",
+  "question": "Do forecast revisions describe the next hourly Blend better than a single forecast, and do adaptive overnight targets earn more in a second NO3 window?",
+  "area": "NO3",
+  "calendar": "Europe/Oslo",
+  "history": ["2024-10-28", "2024-12-15"],
+  "test": ["2024-12-16", "2025-03-23"],
+  "selection": "From the first Monday after the autumn clock change, use seven complete weeks of history and then all complete Monday to Sunday weeks before the spring clock change week. 98 consecutive delivery dates. This gives the same 24-hour model ordinary days in a colder season. The earlier NO3 sample ended 20 August 2024. Stop on missing data, no window search.",
+  "source": "https://www.hvakosterstrommen.no/strompris-api",
+  "chronology": "Seal rules before requesting either NO3 archive. After history only, retain all opening forecasts, all three schedules, code hashes and local timestamp before test retrieval. Verify URLs, raw SHA-256, grids and sequence. Later issues are simulated historical decisions. No 2026 data requests.",
+  "model_sha256": "9c5f14a0abaf5bed2a82a42a23e927d0104dc10b57d6972aaa6037507fb0a361",
+  "original_design_sha256": "cc03e322ab30940b01223a5686d0c73786faa49a42fe6c7ddada71fc3bc6dee2",
+  "original_receipt_sha256": "40ab3612e92f353f18a890aaf2fe42c45ace1b53094b6751ffff2525653aa36a",
+  "original_report_sha256": "27f5daa7b09ab67be7d9a56d19adebaf0ad88844bf5cf0d1e1e8942ab934fc21",
+  "unchanged": "Use the no3-water-v1 decision sources byte for byte. Fixed at 4 MWh at every internal midnight, Mean with one forecast, Scenario with 14 centered revision paths, full-window perfect information. Known 4 MW-equivalent inflow, 10 MW turbine, 32 MWh stock capacity. Independent 16 MWh start and finish per policy, 9408 MWh each. The information cut is 11:45 D-1 Oslo. Only the implemented day earns cash. Smallest optimal target, existing hourly LP selection and both hourly cash extremes. Preserve every stock tie.",
+  "economic_primary": "Scenario minus Fixed total realized gross NOK over 98 days. Secondary Scenario minus Mean, Mean minus Fixed, all three per MWh and equal-stock intervals. No independence or statistical significance claim. Include both signs.",
+  "forecast_primary": "Mean hourly empirical CRPS of the 14 equally likely D+1 quotes versus the point forecast at their identical mean, against the next issued one-day Blend for D+1. Use all 97 updates, 2328 hours with equal weights. Mean absolute distance to observation minus sum of unordered pairwise member distances divided by 196. No fair-ensemble correction. Report both scores and Scenario minus point, lower is better. This is a marginal hourly score, not a score against delivery prices or a valuation of joint paths.",
+  "secondary": "For every nonfinal D report inclusive range hits on hourly, daily average and mean-centered next forecasts. On disagreements over D closing stock from the Scenario opening, keep D forecast fixed and replace D+1 quotes with the next issued Blend. Reoptimize that second day to 16 MWh for both targets. Count positive, negative and zero changes in revised plan value for Scenario minus Mean. Never add overlapping objectives to sales. Display the largest absolute target difference from the common opening, earliest tie.",
+  "context": "Recompute the same diagnostics on the seen 112-day May-August 2024 window for context only. Compare per-MWh sales and per-hour scores. No pooling, tuning, causal season claim or future profit estimate. Known steady inflow, synthetic price taking plant, no costs or imbalances."
+}

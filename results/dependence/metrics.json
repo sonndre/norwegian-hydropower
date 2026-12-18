@@ -1,0 +1,23 @@
+{
+  "gross_ticks": {
+    "fixed": 15900557400,
+    "mean": 15728337600,
+    "scenario": 15738873400,
+    "perfect": 20013179800,
+    "shuffled": 15687326000
+  },
+  "energy_each_mwh": 12768,
+  "difference_ticks": 51547400,
+  "low_ticks": 51547400,
+  "high_ticks": 51798600,
+  "periods": 73,
+  "wins": 22,
+  "losses": 14,
+  "updates": 132,
+  "different_targets": 60,
+  "supported": 43,
+  "opposed": 17,
+  "crps_x2744": 2553453841302,
+  "scenario_vs": 536745136980811837952,
+  "shuffled_vs": 620448240558690406616
+}

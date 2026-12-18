@@ -1,0 +1,38 @@
+{
+  "summer": {
+    "days": 112,
+    "hours": 2664,
+    "levels": 101,
+    "hourly_hits": 2351,
+    "shape_hits": 2390,
+    "crps_x2744": 2224142728122,
+    "point_ticks": 1059163251,
+    "changed": 26,
+    "supported": 9,
+    "opposed": 17,
+    "tied": 0,
+    "mwh": 10752,
+    "fixed_ticks": 29042606200,
+    "mean_ticks": 28937957400,
+    "scenario_ticks": 28916098400,
+    "perfect_ticks": 31061484200
+  },
+  "winter": {
+    "days": 98,
+    "hours": 2328,
+    "levels": 84,
+    "hourly_hits": 2013,
+    "shape_hits": 2036,
+    "crps_x2744": 6617063237120,
+    "point_ticks": 2721078559,
+    "changed": 30,
+    "supported": 12,
+    "opposed": 18,
+    "tied": 0,
+    "mwh": 9408,
+    "fixed_ticks": 27366876200,
+    "mean_ticks": 27299438800,
+    "scenario_ticks": 27254372800,
+    "perfect_ticks": 32292986000
+  }
+}

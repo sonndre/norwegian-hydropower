@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Price paths · A hydropower experiment</title>
+<style>
+:root{--navy:#133547;--teal:#087469;--slate:#46616e;--line:#d1dfe2;--orange:#ab4326}
+*{box-sizing:border-box}
+body{background:#eff4f5;color:var(--navy);margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;width:min(1130px,92%);padding:30px 0 32px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(32px,3.25vw,46px)/1.16 Georgia,serif;letter-spacing:-1px;margin:8px 0 12px}
+h2{font-size:20px;letter-spacing:-.4px}
+p{color:var(--slate)}
+.intro{max-width:825px;font-size:17px}
+.tag{text-transform:uppercase;font-size:11px;letter-spacing:1.6px;font-weight:700;color:var(--teal)}
+.panels{display:grid;grid-template-columns:1.14fr 1fr;gap:18px;margin:23px 0 16px}
+section,details{border:1px solid var(--line);border-radius:15px;background:white;padding:23px}
+.sectionhead,.control,.row,.scale,.choices{display:flex;align-items:center;justify-content:space-between;gap:10px}
+button,summary,input{font:inherit;cursor:pointer}
+button{font-size:14px;background:white;color:var(--navy);border:1px solid #b6ced1;border-radius:7px;padding:9px;font-weight:600}
+button:hover{background:#f1f8fa}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f1a23c;outline-offset:3px}
+#reset{padding:5px 12px;font-size:13px}
+.choices{margin:13px 0 14px;gap:7px}
+.choices button{flex:1}
+label,.row{font-weight:600}
+.control{margin-top:14px}
+output{color:var(--teal);font-size:17px;font-weight:700}
+input{width:100%;accent-color:var(--teal);display:block;margin:5px 0}
+.scale{font-size:12px;color:var(--slate)}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 13px}
+.path{border-radius:10px;background:#e6f4f1;padding:11px 15px 13px;border:1px solid #c3e2da}
+.path:last-child{background:#f9eae5;border-color:#f2d8cf}
+.path.off{background:#f4f7f8;border-color:#e1e8eb}
+.path.off .weight{color:var(--slate)}
+.path .row{font-size:14px}
+.weight{font-size:21px;letter-spacing:-.6px;color:var(--teal)}
+.path:last-child:not(.off) .weight{color:var(--orange)}
+.path small{display:block;font-size:13px;color:var(--slate)}
+.track{height:6px;background:#fff;border-radius:6px;margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--teal);border-radius:inherit}
+.path:last-child i{background:var(--orange)}
+.callout{background:var(--navy);border-radius:11px;padding:17px 19px;margin:17px 0 20px;color:white}
+.callout .tag{color:#85e4cf}
+.callout h3{font:normal 30px/1.1 Georgia,serif;margin:7px 0}
+.callout p{color:#e3edf1;font-size:14px}
+.meter{margin-bottom:14px}
+.meter .track{height:12px;background:#e5edef}
+#now{background:#41678f}
+#formula{margin:10px 0 15px}
+.rule{border-top:1px solid var(--line);padding-top:14px}
+.rule .row{font-size:14px;margin:5px 0}
+small{color:var(--slate)}
+summary{font-weight:650;color:var(--teal)}
+details{padding:16px 23px}
+details p{margin-top:10px;max-width:920px}
+footer{margin:15px 0;color:var(--slate);font-size:13px}
+@media(max-width:900px){
+  .panels{grid-template-columns:1fr}main{max-width:635px}
+}
+@media(max-width:540px){
+  main{padding-top:19px;width:93%}
+  section{padding:15px}
+  .intro{font-size:15px}
+  .choices{gap:5px}
+  .choices button{font-size:12px;padding:10px 3px}
+  .control{gap:4px;font-size:14px}
+  .control output{font-size:15px}
+  h2{font-size:18px}
+  .path{padding:8px 10px}
+  .path .row{display:block;font-size:13px}
+  .weight{display:block}
+  .path small{font-size:12px}
+  .callout h3{font-size:26px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="sectionhead"><span class="tag">Hydropower · 1 MWh in storage</span><button id="reset">Reset</button></div>
+  <h1>Should you sell now or wait?</h1>
+  <p class="intro">You have enough water to sell 1 MWh. Tomorrow brings two hours. Each has a 50% chance of paying 100 NOK/MWh and a 50% chance of paying zero. If you wait, you see both prices before choosing an hour.</p>
+  <noscript>Enable JavaScript to run this offline example.</noscript>
+  <div class="panels">
+    <section>
+      <h2>Which prices arrive together?</h2>
+      <p>Try <b>Peaks together</b>, then <b>Peaks apart</b>. Each hour still averages 50 NOK/MWh.</p>
+      <div class="choices">
+        <button data-q="50">Peaks together</button>
+        <button data-q="25">Independent</button>
+        <button data-q="0">Peaks apart</button>
+      </div>
+      <div class="control"><label for="pairing">Chance both hours pay 100</label><output id="q" for="pairing"></output></div>
+      <input id="pairing" type="range" min="0" max="50" value="50" step="1">
+      <div class="scale"><span>0% · Always apart</span><span>50% · Always together</span></div>
+      <div class="mosaic" id="paths" aria-label="Four possible price paths"></div>
+      <p id="reason"></p>
+    </section>
+    <section>
+      <h2>What is the water worth?</h2>
+      <div class="control"><label for="price">Today’s offer</label><output id="offer" for="price"></output></div>
+      <input id="price" type="range" min="0" max="120" value="60" step="1">
+      <div class="scale"><span>0 NOK/MWh</span><span>120 NOK/MWh</span></div>
+      <div class="callout" role="status">
+        <div class="tag">Highest expected sales</div>
+        <h3 id="action"></h3>
+        <p id="advantage"></p>
+      </div>
+      <div class="meter"><div class="row"><span>Sell now</span><span id="sell"></span></div><div class="track"><i id="now"></i></div></div>
+      <div class="meter"><div class="row"><span>Wait · expected</span><span id="future"></span></div><div class="track"><i id="later"></i></div></div>
+      <p id="formula"></p>
+      <div class="rule">
+        <div class="row"><span>Plan using hourly means</span><span id="mean"></span></div>
+        <div class="row"><span>Know all prices today</span><span id="perfect"></span></div>
+        <small>Both amounts are expected sales. Perfect knowledge gives an upper bound.</small>
+      </div>
+    </section>
+  </div>
+  <details><summary>Why the value changes when the hourly forecasts stay the same</summary>
+    <p>One expensive hour is enough to sell all the water. A second expensive hour adds nothing. When both peaks arrive together, both low prices also arrive together, so waiting risks earning zero. When peaks arrive separately, there is always a buyer at 100 NOK/MWh.</p>
+    <p>With a 1 MW turbine, no inflow or spill, and an empty final reservoir, selling a fraction today gives a weighted average of the two choices. The higher expected value wins. At a tie, any split is optimal.</p>
+    <p>The mean-price rule sells today for at least 50 NOK/MWh and otherwise waits. If it waits, it picks the better hour once both prices are known. The upper bound chooses the best of all three hours on each path.</p>
+  </details>
+  <footer>Synthetic example · Invented prices and probabilities · No costs, taxes or market orders</footer>
+</main>
+<script><!--pairing.js--></script>
+<script><!--view.js--></script>
+</body>
+</html>

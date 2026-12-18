@@ -1,0 +1,32 @@
+{
+  "area": "NO5",
+  "timezone": "Europe/Oslo",
+  "currency": "NOK/MWh",
+  "first_delivery": "2025-02-01",
+  "last_delivery": "2025-02-28",
+  "history_hours": 168,
+  "scored_hours": 672,
+  "price_source": "https://www.hvakosterstrommen.no/strompris-api",
+  "snapshot_manifest_sha256": "3fac40e02f7706938a4dfd5260f6cfa6d0dea66b3c2c98266fd9de1588f2deeb",
+  "parser": "NO5-hourly-v1, NOK_per_kWh multiplied by 1000",
+  "forecast": "D-7 local hour, assumed known after delivery. Commit 11:45 Oslo D-1.",
+  "plant": {
+    "capacity_m3": 115200,
+    "initial_m3": 57600.0,
+    "terminal_m3": 57600.0,
+    "max_flow_m3s": 10,
+    "mwh_per_m3": 0.0002777777777777778,
+    "max_spill_m3s": 0.0,
+    "max_power_mw": 10
+  },
+  "steady_inflow_m3s": 4.0,
+  "storage_cases_mwh": [
+    16,
+    32,
+    64
+  ],
+  "python": "3.14.0",
+  "solver": "SciPy 1.18.1 linprog highs, native ties, chronological columns",
+  "dual_feasibility_tolerance": 1e-09,
+  "objective": "gross NOK, no costs or terminal credit, full acceptance"
+}

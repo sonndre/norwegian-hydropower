@@ -1,0 +1,31 @@
+{
+  "study": "NO5 frozen holdout, April through September 2025",
+  "first_delivery": "2025-04-01",
+  "last_delivery": "2025-09-30",
+  "zone": "Europe/Oslo",
+  "area": "NO5",
+  "cutoff_previous_day": "11:45",
+  "source": "https://www.hvakosterstrommen.no/api/v1/prices/YYYY/MM-DD_NO5.json",
+  "price_unit": "NOK_per_kWh multiplied by 1000, no VAT, no clipping",
+  "hourly_coverage": "All 183 local delivery days, 4392 hours. No gap filling or dropped days.",
+  "plant": {
+    "usable_mwh": 32,
+    "start_mwh": 16,
+    "end_mwh": 16,
+    "inflow_mw": 4,
+    "turbine_mw": 10,
+    "m3_per_mwh": 3600,
+    "spill_m3s": 0
+  },
+  "flat_mw": 4,
+  "january_mw_by_local_start_hour": [8, 0, 0, 0, 0, 0, 4, 10, 10, 10, 10, 0, 0, 0, 4, 0, 10, 10, 10, 10, 0, 0, 0, 0],
+  "january_training": "Mean price at each Oslo hour on 25-31 January 2025. Use the existing February control unchanged every day.",
+  "january_source_manifest_sha256": "3fac40e02f7706938a4dfd5260f6cfa6d0dea66b3c2c98266fd9de1588f2deeb",
+  "weekly": "Solve once with the same local hour seven calendar days earlier. Completed hours only. No refitting.",
+  "clock_exception": "Only 6 April 02:00 has no D-7 match. Use 23 March 02:00 (D-14). Never substitute for missing data.",
+  "hindsight": "Daily LP on actual prices, upper bound under identical constraints. Never an input to other policies.",
+  "solver": "Unchanged SciPy 1.18.1 HiGHS, chronological columns and native ties. Assess tie ranges independently.",
+  "economics": "All 96 MWh per day accepted at actual prices. Constant conversion, no costs or continuation credit.",
+  "primary": "Compare total settled gross NOK for the four schedules. Report signed weekly minus January and both gains over flat.",
+  "diagnostics": "Monthly totals, daily wins/ties/losses, achieved prices, share of total hindsight opportunity, forecast error, best and worst differences. Retain all days."
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Norwegian hydropower · Water value</title>
+<style>@view.css@</style>
+</head>
+<body>
+<header><div class="wrap">
+<svg width="38" height="29" viewBox="0 0 39 29" fill="none" stroke="#7aebd7" stroke-width="2.6" aria-hidden="true">
+<path d="m2 14 8-10 9 10 8-12 10 12M2 20q4-4 9 0t9 0 9 0 9 0M2 26q4-4 9 0t9 0 9 0 9 0"/></svg>
+<strong>Hydropower</strong><span>NO3 &nbsp; / &nbsp; Central Norway</span><div>May – Aug 2024</div>
+</div></header>
+<main class="wrap">
+<h1>How much water should we save?</h1>
+<p class="intro">Sell today or keep water for tomorrow. Move the overnight target to see how one more MWh changes the value of the plan.</p>
+<div class="tools"><div>
+<button id="prev" aria-label="Previous decision">‹</button>
+<select id="date" aria-label="Delivery date"></select>
+<button id="next" aria-label="Next decision">›</button>
+</div><div><button id="gap">Largest target gap</button><button id="bad">Largest period loss</button></div></div>
+<div class="grid">
+<section class="chart">
+<div class="row"><h2>The next MWh</h2><small>NOK/MWh</small></div>
+<div class="key"><span>Sale forgone today</span><span>Expected value tomorrow</span></div>
+<div id="plot"></div>
+<div class="row"><label for="stock">Overnight target</label><output for="stock" id="level"></output></div>
+<input type="range" id="stock" min="0" max="32" step="1" value="12">
+<div class="switch"><button id="mean"></button><button id="best"></button></div>
+<p id="reason" aria-live="polite"></p>
+</section>
+<section class="plan">
+<div class="lake">
+<h2>Your reservoir at midnight</h2>
+<div><strong id="held"></strong> MWh <span>of 32</span></div>
+<svg viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#1e475b" d="M0 45L46 18 106 55 178 14 197 24 219 7 312 52 364 20 400 44V130H0Z"/>
+<path fill="#315e6c" d="M0 28L58 36 96 78 180 46 244 82 282 57 330 73 400 25V130H0Z"/>
+<rect id="water" x="0" y="80" width="400" height="120" fill="#41c8bc"/><path id="wave" stroke="#b6fff0" stroke-width="3"/>
+<path d="M0 8L16 12 88 38 128 97 167 120H249L280 96 332 31 384 12 400 8V130H0Z" fill="none" stroke="#123344" stroke-width="4"/>
+<path fill="#123344" d="M0 8L16 12 88 38 128 97 167 120H249L280 96 332 31 384 12 400 8V130H0Z"/>
+</svg></div>
+<div class="stats">
+<div class="row">Opening stock <strong id="opening"></strong></div>
+<div class="row">Water arriving today <strong>96 MWh</strong></div>
+<div class="row">Generation today <strong id="generation"></strong></div>
+<div class="loss">Expected cost of changing the target<strong id="cost"></strong></div>
+<p>Compared with the best plan across 14 possible forecast updates, starting with the same water.</p>
+</div>
+</section>
+</div>
+<section class="actual">
+<div><h2>What actually happened?</h2>
+<p id="period"></p><p>The slider affects forecast calculations only. These results use the original schedules, compared when both reservoirs held the same amount of water.</p></div>
+<div class="scores"><small>Simulated gross sales &nbsp; / &nbsp; 112 days</small>
+<div class="row">Scenario vs Mean <strong id="vsMean"></strong></div>
+<div class="row">Scenario vs Fixed <strong id="vsFixed"></strong></div></div>
+</section>
+<details><summary>How the three schedules work</summary>
+<p>The synthetic 10 MW turbine receives a steady inflow equivalent to 4 MW. The forecast blends yesterday’s prices with last week’s. Scenario adapts tomorrow’s tentative schedule to 14 possible forecast changes. Mean plans at their average prices. Fixed keeps 4 MWh overnight. Only the first 24 hours count toward sales. All three start and finish the study at 16 MWh.</p>
+<p>Use the buttons under the chart to compare targets from Scenario’s opening stock. The actual Mean policy may have different water available. The largest target gap is selected before examining cash. The largest period loss is chosen after scoring. A zero target means all usable water is released. The final day, 20 August, has a mandatory closing stock and no overnight choice.</p>
+<p>Prices from Hva koster strømmen? · NO3 · 1 May – 20 August 2024 · No trading costs, uncertain inflows or ramp restrictions. All calculations run locally.</p>
+</details>
+<noscript>Please enable JavaScript to explore the stored results.</noscript>
+</main>
+<script id="evidence" type="application/json">@data@</script>
+<script>@math.js@</script>
+<script>@view.js@</script>
+</body></html>

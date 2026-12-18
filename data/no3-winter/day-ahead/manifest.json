@@ -1,0 +1,492 @@
+{
+  "2024-12-16": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-16_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:25+00:00",
+    "sha256": "d4e59796191965f46873a074e9ede490496935b6ba91f843c86d45af371199b8"
+  },
+  "2024-12-17": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-17_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:26+00:00",
+    "sha256": "7872db02a0cdbc6229982ce36a740a9e7b662c480147a03b58049cd685069b40"
+  },
+  "2024-12-18": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-18_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:26+00:00",
+    "sha256": "07031055ff23a4561d6b03c7fac5a236e1b21c178ff203adeeb928e8e5ce02d2"
+  },
+  "2024-12-19": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-19_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:26+00:00",
+    "sha256": "881f12392ae076a677ca20a8c4af7759a60a4b7ec5eb7adefe3b915834d8b2bc"
+  },
+  "2024-12-20": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-20_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:27+00:00",
+    "sha256": "5c25b0f100b02d72be5c0f8b1afe9c0221e433cbb27fc4e4e4a9424c84351f67"
+  },
+  "2024-12-21": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-21_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:27+00:00",
+    "sha256": "2218e65fd911ae1b621603f99ef4e80cf22ff21fabb56a097051bd25d5876d1f"
+  },
+  "2024-12-22": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-22_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:28+00:00",
+    "sha256": "1526a89a307189da876e20a1463165afaef6d361f9ca7d26f32ffc7f9b3dd99a"
+  },
+  "2024-12-23": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-23_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:28+00:00",
+    "sha256": "a5e1ff0b05ac4a896e736168174d63ac1deb25f0830d97e2eb2294e18d423b3e"
+  },
+  "2024-12-24": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-24_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:29+00:00",
+    "sha256": "4e6b538d8d495b0360b4998bb6af3a2c05b754590fd0b4721d8a980e8d5198da"
+  },
+  "2024-12-25": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-25_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:29+00:00",
+    "sha256": "9b324f182b4fd06b05451c243136160eec6000ea81d857bccc35ed49a41593c7"
+  },
+  "2024-12-26": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-26_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:29+00:00",
+    "sha256": "e2e16a6986f1a5d92ade4b4f34a39de1ded298cc37b6ed913e37cafa7cc83d65"
+  },
+  "2024-12-27": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-27_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:30+00:00",
+    "sha256": "f3eafa15a95e63b42be8ed4d061cc4096670a7060b0b9bc5b5f9ee69fbfb6db7"
+  },
+  "2024-12-28": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-28_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:30+00:00",
+    "sha256": "1693736dc2b60d56022c404edff2d31bbdf238f48f3fdea32f80143d711840b9"
+  },
+  "2024-12-29": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-29_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:31+00:00",
+    "sha256": "64c0f2d3f46d556b8440b41d3db2c5c84320d63ea19cd4076372efd8cf43a245"
+  },
+  "2024-12-30": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-30_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:31+00:00",
+    "sha256": "a98a0464bd28f74df988576d3090dc4839c283134c36d024e3374ba2e4bb47b2"
+  },
+  "2024-12-31": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2024/12-31_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:32+00:00",
+    "sha256": "a01d32ce9d725fd4204c2bf6ed0af9c75ea6b9e2863c6b0f6930d027371a009a"
+  },
+  "2025-01-01": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-01_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:32+00:00",
+    "sha256": "76ee4705180bd827d93acb781172368bf27fa7a792013c76187f64391e5d1fdb"
+  },
+  "2025-01-02": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-02_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:35+00:00",
+    "sha256": "b7812b2ec9500154b487140e197bdee225756a5a7c60be934d286b712cd76337"
+  },
+  "2025-01-03": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-03_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:35+00:00",
+    "sha256": "c6a6cf907be151a2caae85ff48218ce00e56a0ce80e1a75db7ff0dc054ecc8e9"
+  },
+  "2025-01-04": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-04_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:35+00:00",
+    "sha256": "d7ce8c27d1f5b516f93bae031bd42af13354ba95ef89886515e2bd63a6922b7a"
+  },
+  "2025-01-05": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-05_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:36+00:00",
+    "sha256": "0beee6cff8d66e312c2cded56206b83ccbe86cc414939c11a569bba0d848c7c7"
+  },
+  "2025-01-06": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-06_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:36+00:00",
+    "sha256": "cd49c00971f16e8992f07f0cdf52c0d59b856bfc76304e5e76ca5183f8674630"
+  },
+  "2025-01-07": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-07_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:37+00:00",
+    "sha256": "09bef70ee51e4a5599ce43234afcb68b2ee077be5c53913eccc4de14674f64c0"
+  },
+  "2025-01-08": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-08_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:37+00:00",
+    "sha256": "64ca533d0104870c89ad7457bc7561fb489eb771a2923967104f6690637bf91e"
+  },
+  "2025-01-09": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-09_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:37+00:00",
+    "sha256": "1cbe3e490a33c3d02c5efdc2b50c2f3108a47ece4d3f85ec882776782eee8d75"
+  },
+  "2025-01-10": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-10_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:38+00:00",
+    "sha256": "190557fab9f2665111018a823f72826fd0195ea0f14e08abcf9db6bca94c0bcc"
+  },
+  "2025-01-11": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-11_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:38+00:00",
+    "sha256": "6d85fa257d52702a568fcc804c103f114251c8e54ff685bae7c838512ff02427"
+  },
+  "2025-01-12": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-12_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:39+00:00",
+    "sha256": "71c366afa3dd0e8f5fdbd2f5688b065e63ad81d131c479a1af73e1699477f1d6"
+  },
+  "2025-01-13": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-13_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:39+00:00",
+    "sha256": "5d4d62c685a555dcb2e5670098c80f290b97b64a1ea6531d5f052325209e5461"
+  },
+  "2025-01-14": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-14_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:39+00:00",
+    "sha256": "0379c4a5a23df50316d6e5fb3fb20f67f3a498175a3f340df822137134a575ec"
+  },
+  "2025-01-15": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-15_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:40+00:00",
+    "sha256": "3cf0d953acb856ffdae5c3aa5c5efd040e2fa422a26589070d310c13ffdb294e"
+  },
+  "2025-01-16": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-16_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:40+00:00",
+    "sha256": "03112df12916f8d7e3c981f64ced7066c9f4ad9ebce6db03f3fdce99071ccead"
+  },
+  "2025-01-17": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-17_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:41+00:00",
+    "sha256": "095379d2fe880dca5854cd3ad3f5de15a7815b68e00af7fdbaf5a2beda1e7df1"
+  },
+  "2025-01-18": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-18_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:41+00:00",
+    "sha256": "0b55f27a7d274b3949bf01dba095aad4a0ee5c7c4e369c8b9d4696563b441f13"
+  },
+  "2025-01-19": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-19_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:41+00:00",
+    "sha256": "4fb51f420f69b82ad833b44f50f6f0396801ff0cd688e966ae6a69b005a5b4ab"
+  },
+  "2025-01-20": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-20_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:42+00:00",
+    "sha256": "42225baa87d4ee12367ee06beb7c4c8c841e3b252ba88e8bff1c1d577cd104a7"
+  },
+  "2025-01-21": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-21_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:42+00:00",
+    "sha256": "94dc7450e811f58e17eaad6d1018cac437f2d56b5bf57cfd9091d1ea830d3f31"
+  },
+  "2025-01-22": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-22_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:42+00:00",
+    "sha256": "76ef0c2ef8717402cb32433e852e70e5fa6f93a917128fe550180ffe3fa30682"
+  },
+  "2025-01-23": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-23_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:43+00:00",
+    "sha256": "6c680148df44b577b6471d4f8e1eb4d08ce9a34ecc601a0c25eb2aacf82fcc8a"
+  },
+  "2025-01-24": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-24_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:43+00:00",
+    "sha256": "3e24f76ef870d6f9a091a455d9789cafc029da1ebd6bdcdb9021161f88f75c76"
+  },
+  "2025-01-25": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-25_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:43+00:00",
+    "sha256": "d7f674ccffd2d48271034b90f1976654cec4bba8196b4d2cda1b477b793aac3d"
+  },
+  "2025-01-26": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-26_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:44+00:00",
+    "sha256": "0f2599c6844df87c7d38b34a272dc366e78654fbfd34d66af32f4c786db144e9"
+  },
+  "2025-01-27": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-27_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:44+00:00",
+    "sha256": "bc2426af64c725ddd005ad887ec7972b14f491d8bcf749574d89aa4a518481ef"
+  },
+  "2025-01-28": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-28_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:45+00:00",
+    "sha256": "4c53b07cd0caf4e464d94f36b971047d858428b7375f49f33a40df53c5b25e11"
+  },
+  "2025-01-29": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-29_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:45+00:00",
+    "sha256": "bba3d6b4e18a1bda2ef96ccbeccf9103cbdbd2f644cc9ee5e34b02e2b21b1d89"
+  },
+  "2025-01-30": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-30_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:45+00:00",
+    "sha256": "bb9eec8c449b9c9e1cad9e68e089995ce2a33a67fff7baaf93ca1cb8ed844a4e"
+  },
+  "2025-01-31": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/01-31_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:46+00:00",
+    "sha256": "b1c3fc5962393d2987da043674438c8aa87b63ba320a6ae84227a7dffd8c483d"
+  },
+  "2025-02-01": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-01_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:46+00:00",
+    "sha256": "92ad18b0c5dc094f4a6c1b6f120dc6363e02f2612ece79b27ab5e316dae857db"
+  },
+  "2025-02-02": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-02_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:47+00:00",
+    "sha256": "b4aa97c02f52f806b86155562f779b4da653d8fe37fe59160ff4ab9b1c6fd8d7"
+  },
+  "2025-02-03": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-03_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:47+00:00",
+    "sha256": "a930dbbea357457a409418c9cd9fb0772159850c345e424114aa79ffc2e8077b"
+  },
+  "2025-02-04": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-04_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:47+00:00",
+    "sha256": "69d9737b8847fa3382a1e401f1744edb015d959d7a9fbbcfecb1dcd0e50e78c9"
+  },
+  "2025-02-05": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-05_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:48+00:00",
+    "sha256": "28539c2f5cd7ccd1e9a5b513c520ee29db01aa6e8d775c6f55f20e21701f6a7f"
+  },
+  "2025-02-06": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-06_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:48+00:00",
+    "sha256": "b4e7588af85a3f1cb0459d01605f7d347c97013828a693698d965c2da8ac7c87"
+  },
+  "2025-02-07": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-07_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:49+00:00",
+    "sha256": "7d0229cd106ff98e4faab77d18670a18af0015eaabc62fde3cb72d2f5f5de2e0"
+  },
+  "2025-02-08": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-08_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:49+00:00",
+    "sha256": "cb6389382f81cfb302d657b36901c822b6e0ff1b48bfd09fb8980c91432a4a46"
+  },
+  "2025-02-09": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-09_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:49+00:00",
+    "sha256": "c166e5fa6f59f2cc84db4c6a3e7f60fed660e309de8a6c41ad4b46c81ac6a6d9"
+  },
+  "2025-02-10": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-10_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:50+00:00",
+    "sha256": "5fb06c6a193853aee43e7eb5079396c27f5e6b2f64ef200f75756cf939599993"
+  },
+  "2025-02-11": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-11_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:50+00:00",
+    "sha256": "4a882275b52b197b889d9a9fea2349f5bf662db2af70614a3fb0f167c2deb739"
+  },
+  "2025-02-12": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-12_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:50+00:00",
+    "sha256": "9c490ea163fd82bd2e4a60b083ccfa470cca000d30831dc2a02cbe39b5d47ec2"
+  },
+  "2025-02-13": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-13_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:51+00:00",
+    "sha256": "f4eff85bd3af067b1e915dab0fc05abda05f5ccb7cdd68d0aa65a7f36750a923"
+  },
+  "2025-02-14": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-14_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:51+00:00",
+    "sha256": "11714e5e8606e12b07e510f947f8840bbf795a86cb0a07ff0ac8f81ada613436"
+  },
+  "2025-02-15": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-15_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:52+00:00",
+    "sha256": "6ad047d5d692143cb31c05110495ebed92ea278c7d1ccf88401d98d1e592054c"
+  },
+  "2025-02-16": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-16_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:52+00:00",
+    "sha256": "89eb35545e939b0ff61bbe6d67fe01bd0c74a5eb4cf6e8d36c902bcc2a7d6c07"
+  },
+  "2025-02-17": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-17_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:52+00:00",
+    "sha256": "f4bf8bd5d4501f10dbe9d4632cc385377d1705a5fa43e0d5e63a2d1ab429eab0"
+  },
+  "2025-02-18": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-18_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:53+00:00",
+    "sha256": "a2c4a9599fa4b14e89d363f64563c5ce2c7303000c59da145d90646710a0b8fe"
+  },
+  "2025-02-19": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-19_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:53+00:00",
+    "sha256": "11a037129c47f16d874443c1e1a4ca275a6db90de9f4b0d71b0517c19e73f5d3"
+  },
+  "2025-02-20": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-20_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:53+00:00",
+    "sha256": "70b1db7d71b03062f5605d544ac4191406655b53f56a92903f9264eab4de35e7"
+  },
+  "2025-02-21": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-21_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:54+00:00",
+    "sha256": "d3aae5c5a4aff40688f4b1d535c744e4839533efba4f92987cf5ff84a84d55df"
+  },
+  "2025-02-22": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-22_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:54+00:00",
+    "sha256": "4d30434a34ae1f979dd764c762930ff68493c8e81faa29a6f8b2cdaa20f051e5"
+  },
+  "2025-02-23": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-23_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:54+00:00",
+    "sha256": "acf7c82d559b0c35061c8619b8d35077bb8fc9764358cc6c101057ffcbf04de0"
+  },
+  "2025-02-24": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-24_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:55+00:00",
+    "sha256": "1bab81211090ef6148c1e6c0299f80ea5eef55bae18bb37a6a2d414e5f188d54"
+  },
+  "2025-02-25": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-25_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:55+00:00",
+    "sha256": "8f04741592c89f1d55b34c974417c3d318d94ab58ed64cbf46e86098c358a95a"
+  },
+  "2025-02-26": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-26_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:56+00:00",
+    "sha256": "cde2c7540de9c1c3f9377e42be0c4b3d6a92bd59773bb2cc7f7dd641d3e68c5e"
+  },
+  "2025-02-27": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-27_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:56+00:00",
+    "sha256": "cc7cad867a94ceb97f506655081104b2257b79225fe472cf1ee61d7fc7a978e3"
+  },
+  "2025-02-28": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/02-28_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:56+00:00",
+    "sha256": "b981bfd80fa153b0826e0eb353641ae14bd55a9ed996449f96bb7e0ae951486f"
+  },
+  "2025-03-01": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-01_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:57+00:00",
+    "sha256": "3fc9f9cc0885a539a009141b3e9a1a1a3faf056519d9bef3766dec2c0601fb1c"
+  },
+  "2025-03-02": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-02_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:57+00:00",
+    "sha256": "d49778855109d9fd3d7d5441d6e42f370eb8fc8c0506608e3ae9775b2ec450c7"
+  },
+  "2025-03-03": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-03_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:58+00:00",
+    "sha256": "f3cda33e0c478621e2f73bc06ba5f507d2c8fc16c9644fdff7100ea207fbbfdf"
+  },
+  "2025-03-04": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-04_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:58+00:00",
+    "sha256": "8992494cd53562cd8ef00a264e269e3fc6beb02b74da5f789463d8587803868b"
+  },
+  "2025-03-05": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-05_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:58+00:00",
+    "sha256": "379863772d9939fe3f4fefb1a850d2d95c0ff275dc05273dc5042711e2b7f7d3"
+  },
+  "2025-03-06": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-06_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:59+00:00",
+    "sha256": "4a3910c772f38a283fd82232d69a01e824227c52c30403054944084b5df870e9"
+  },
+  "2025-03-07": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-07_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:20:59+00:00",
+    "sha256": "9048cc42339b07caaee9a2399d3f3911a23f5f7196c06b8fca9d1d5d48215b73"
+  },
+  "2025-03-08": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-08_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:00+00:00",
+    "sha256": "9a9da6a4cc34d2a4afa011946c5e1615d0c897f58e8dbbca135f6748b8629cfa"
+  },
+  "2025-03-09": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-09_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:00+00:00",
+    "sha256": "6822e46ec1907a55aa772fe79d931e217a362e9f7d0379fff4f9d8f5357026f8"
+  },
+  "2025-03-10": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-10_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:00+00:00",
+    "sha256": "39f9158d219388d275f571c1fc66917163c5836402449e0ebaf87d3bcd10c4fb"
+  },
+  "2025-03-11": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-11_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:01+00:00",
+    "sha256": "d682667fbb3f279bb798fb340bea9486b0fa0dac12b834f3ce7bfb37a628fece"
+  },
+  "2025-03-12": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-12_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:01+00:00",
+    "sha256": "0c5b1f0d31229e4657c9da9b0a01b1ea137febc35bd3ce5a8b800179e1c81016"
+  },
+  "2025-03-13": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-13_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:01+00:00",
+    "sha256": "fa2f41e6456c72d54806ac9b423cdc1cd68aebdaaaea1f86fed3688f01300363"
+  },
+  "2025-03-14": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-14_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:02+00:00",
+    "sha256": "7f7f5c8bbd7a8640c5f7e7d94fff6d36f8338b2a101412637cbb474f2a54fc8a"
+  },
+  "2025-03-15": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-15_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:02+00:00",
+    "sha256": "981155b8f686959d7a0c3a292426f08a863977e18449530c22898b6d8f64e998"
+  },
+  "2025-03-16": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-16_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:02+00:00",
+    "sha256": "598ccca2c8b2aa529fd5dc13af683a4b1a8dd2faf5390f938e73e118e06bc626"
+  },
+  "2025-03-17": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-17_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:03+00:00",
+    "sha256": "588d9c1afa24e9933cf632b348303e9bf9707a7409bcffdf1e6cafaca94582c9"
+  },
+  "2025-03-18": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-18_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:03+00:00",
+    "sha256": "fbf9642d06dd61ff256bbedb848170f8d4ab5255e77c257f9d451c8831417567"
+  },
+  "2025-03-19": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-19_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:03+00:00",
+    "sha256": "a2312be743d6353e97d0ab6f90c9ea20223cc454eedaffd288be48c8f41a9e9e"
+  },
+  "2025-03-20": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-20_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:04+00:00",
+    "sha256": "c2a4292ba2708023dd893018cfbb45fea67a181b2d90050dd54d9259a5d26a36"
+  },
+  "2025-03-21": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-21_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:04+00:00",
+    "sha256": "d5173e19000d2211f0a5309f035e5b7c171b83aee690cab344167a55dd975781"
+  },
+  "2025-03-22": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-22_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:05+00:00",
+    "sha256": "eeceb58c383e52e7bb1e02c8899510f2bfde105b5a0c032d19705c4cc23acb27"
+  },
+  "2025-03-23": {
+    "url": "https://www.hvakosterstrommen.no/api/v1/prices/2025/03-23_NO3.json",
+    "retrieved_at_utc": "2026-12-18T01:21:05+00:00",
+    "sha256": "7dd2ada9225fa7e3206b809e909708d88482cacdb38bff8f33274a1848388414"
+  }
+}
