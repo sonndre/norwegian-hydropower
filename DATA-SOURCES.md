@@ -12,7 +12,7 @@
 | NO3 | December 2024–March 2025 | [History](data/no3-winter/history/manifest.json) · [Delivery](data/no3-winter/day-ahead/manifest.json) |
 | NO3 | May–September 2025 | [History](data/no3-dependence/history/manifest.json) · [Delivery](data/no3-dependence/day-ahead/manifest.json) |
 
-The simulation aligns delivery intervals in UTC and makes decisions in Europe/Oslo time. The hourly historical forecasts are model outputs. The daily summaries, score calculations, inventory paths and figures were produced for this project. The four-hour example, two-hour inflow contract and Price paths exercise use invented inputs.
+The simulation aligns delivery intervals in UTC and makes decisions in Europe/Oslo time. The hourly historical forecasts are model outputs. The daily summaries, score calculations, inventory paths and figures were produced for this project. The four-hour example, two-hour inflow contract and opening sell-or-wait exercise use invented inputs.
 
 ## What is included
 

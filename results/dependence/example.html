@@ -4,128 +4,130 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>Price paths · A hydropower experiment</title>
+<title>Sell now or save the water?</title>
 <style>
-:root{--navy:#133547;--teal:#087469;--slate:#46616e;--line:#d1dfe2;--orange:#ab4326}
+:root{--ink:#202321;--muted:#505957;--blue:#145887;--loss:#9b3f22;--rule:#ced1ca}
 *{box-sizing:border-box}
-body{background:#eff4f5;color:var(--navy);margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
-main{margin:auto;width:min(1130px,92%);padding:30px 0 32px}
-h1,h2,h3,p{margin:0}
-h1{font:normal clamp(32px,3.25vw,46px)/1.16 Georgia,serif;letter-spacing:-1px;margin:8px 0 12px}
-h2{font-size:20px;letter-spacing:-.4px}
-p{color:var(--slate)}
-.intro{max-width:825px;font-size:17px}
-.tag{text-transform:uppercase;font-size:11px;letter-spacing:1.6px;font-weight:700;color:var(--teal)}
-.panels{display:grid;grid-template-columns:1.14fr 1fr;gap:18px;margin:23px 0 16px}
-section,details{border:1px solid var(--line);border-radius:15px;background:white;padding:23px}
-.sectionhead,.control,.row,.scale,.choices{display:flex;align-items:center;justify-content:space-between;gap:10px}
-button,summary,input{font:inherit;cursor:pointer}
-button{font-size:14px;background:white;color:var(--navy);border:1px solid #b6ced1;border-radius:7px;padding:9px;font-weight:600}
-button:hover{background:#f1f8fa}
-button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f1a23c;outline-offset:3px}
-#reset{padding:5px 12px;font-size:13px}
-.choices{margin:13px 0 14px;gap:7px}
-.choices button{flex:1}
-label,.row{font-weight:600}
-.control{margin-top:14px}
-output{color:var(--teal);font-size:17px;font-weight:700}
-input{width:100%;accent-color:var(--teal);display:block;margin:5px 0}
-.scale{font-size:12px;color:var(--slate)}
-.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 13px}
-.path{border-radius:10px;background:#e6f4f1;padding:11px 15px 13px;border:1px solid #c3e2da}
-.path:last-child{background:#f9eae5;border-color:#f2d8cf}
-.path.off{background:#f4f7f8;border-color:#e1e8eb}
-.path.off .weight{color:var(--slate)}
-.path .row{font-size:14px}
-.weight{font-size:21px;letter-spacing:-.6px;color:var(--teal)}
-.path:last-child:not(.off) .weight{color:var(--orange)}
-.path small{display:block;font-size:13px;color:var(--slate)}
-.track{height:6px;background:#fff;border-radius:6px;margin-top:8px;overflow:hidden}
-.track i{display:block;height:100%;background:var(--teal);border-radius:inherit}
-.path:last-child i{background:var(--orange)}
-.callout{background:var(--navy);border-radius:11px;padding:17px 19px;margin:17px 0 20px;color:white}
-.callout .tag{color:#85e4cf}
-.callout h3{font:normal 30px/1.1 Georgia,serif;margin:7px 0}
-.callout p{color:#e3edf1;font-size:14px}
-.meter{margin-bottom:14px}
-.meter .track{height:12px;background:#e5edef}
-#now{background:#41678f}
-#formula{margin:10px 0 15px}
-.rule{border-top:1px solid var(--line);padding-top:14px}
-.rule .row{font-size:14px;margin:5px 0}
-small{color:var(--slate)}
-summary{font-weight:650;color:var(--teal)}
-details{padding:16px 23px}
-details p{margin-top:10px;max-width:920px}
-footer{margin:15px 0;color:var(--slate);font-size:13px}
-@media(max-width:900px){
-  .panels{grid-template-columns:1fr}main{max-width:635px}
+body{margin:0;color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:960px;margin:auto;display:flow-root}
+.standalone main{padding:28px 18px}
+h1,h2,p{margin:0}
+h1,h2{font:normal 26px/1.18 Georgia,serif;letter-spacing:-.02em}
+h1{font-size:38px;margin-bottom:12px}
+#intro p{max-width:700px;margin-bottom:24px;font:18px/1.5 Georgia,serif}
+button,input,summary{cursor:pointer;accent-color:var(--blue);font:inherit}
+button{border:0;background:none;padding:0;color:var(--blue)}
+button:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(292px,1fr);column-gap:6%;align-items:start}
+figure{margin:0;min-width:0}
+svg{width:100%;display:block;font:500 17px "Segoe UI",Arial,sans-serif;fill:var(--ink)}
+svg .price,svg .pct{font-weight:600;font-size:18px}
+svg .pct{fill:#fff;font-size:16px}
+figcaption{margin-top:6px;color:var(--muted);font-size:14px;text-wrap:pretty}
+.good{color:var(--blue)}.bad{color:var(--loss)}
+.control,.presets,.scale,.row{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.control{font-weight:500}.control:not(:first-child){margin-top:18px}
+output{font-weight:600;color:var(--blue)}
+input{display:block;width:100%;height:28px;margin:3px 0 0}
+.scale{font-size:13px;color:var(--muted)}
+.presets{margin:0 2px;font-size:14px}
+.presets button{min-height:33px;padding-bottom:4px;color:var(--muted)}
+.presets button[aria-pressed=true]{color:var(--blue);text-decoration:underline;text-underline-offset:5px;font-weight:600}
+.result{border-top:1px solid var(--rule);margin-top:18px;padding-top:14px}
+#advantage{margin-top:5px;text-wrap:pretty}
+#reset{float:right;padding:6px 4px;margin-top:8px}
+details{margin-top:8px;padding-bottom:4px;color:var(--ink)}
+summary{width:fit-content;max-width:calc(100% - 60px);padding:6px 2px;color:var(--blue);font-weight:500}
+.calculation{display:grid;grid-template-columns:1fr 1.12fr;gap:6%;margin-top:12px}
+table{border-collapse:collapse;width:100%;margin-bottom:12px;font-size:14px}
+th,td{text-align:right;padding:5px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600}th:first-child,td:first-child{text-align:left}
+.calculation p{margin:0 0 10px}
+.calculation .rule{font:19px/1.4 Georgia,serif}
+.row{padding:3px 0}.row strong{white-space:nowrap}
+.small{font-size:14px;color:var(--muted)}
+@media(max-width:735px){
+  .layout,.calculation{grid-template-columns:1fr;gap:16px}
+  .control:not(:first-child){margin-top:12px}
+  .result{margin-top:11px;padding-top:11px}
+  svg{font-size:19px}
+  svg .price,svg .pct{font-size:20px}
+  figcaption,.scale{font-size:13px}
 }
-@media(max-width:540px){
-  main{padding-top:19px;width:93%}
-  section{padding:15px}
-  .intro{font-size:15px}
-  .choices{gap:5px}
-  .choices button{font-size:12px;padding:10px 3px}
-  .control{gap:4px;font-size:14px}
-  .control output{font-size:15px}
-  h2{font-size:18px}
-  .path{padding:8px 10px}
-  .path .row{display:block;font-size:13px}
-  .weight{display:block}
-  .path small{font-size:12px}
-  .callout h3{font-size:26px}
+@media(max-width:360px){
+  .control,summary,#reset{font-size:14px}
+  .presets{font-size:13px}
+  .row,table{font-size:13px}
+  svg,svg .price,svg .pct{font-size:22px}
 }
+@media(forced-colors:active){.presets button[aria-pressed=true]{color:Highlight}}
 </style>
 </head>
 <body>
 <main>
-  <div class="sectionhead"><span class="tag">Hydropower · 1 MWh in storage</span><button id="reset">Reset</button></div>
-  <h1>Should you sell now or wait?</h1>
-  <p class="intro">You have enough water to sell 1 MWh. Tomorrow brings two hours. Each has a 50% chance of paying 100 NOK/MWh and a 50% chance of paying zero. If you wait, you see both prices before choosing an hour.</p>
+  <div id="intro">
+    <h1>Sell now or save the water?</h1>
+    <p>There is enough water for 1 MWh. Tomorrow each of two hours pays either 100 NOK or nothing, with equal probability. If you wait, you can choose the better hour after seeing both prices.</p>
+  </div>
   <noscript>Enable JavaScript to run this offline example.</noscript>
-  <div class="panels">
-    <section>
-      <h2>Which prices arrive together?</h2>
-      <p>Try <b>Peaks together</b>, then <b>Peaks apart</b>. Each hour still averages 50 NOK/MWh.</p>
-      <div class="choices">
-        <button data-q="50">Peaks together</button>
-        <button data-q="25">Independent</button>
-        <button data-q="0">Peaks apart</button>
-      </div>
-      <div class="control"><label for="pairing">Chance both hours pay 100</label><output id="q" for="pairing"></output></div>
-      <input id="pairing" type="range" min="0" max="50" value="50" step="1">
-      <div class="scale"><span>0% · Always apart</span><span>50% · Always together</span></div>
-      <div class="mosaic" id="paths" aria-label="Four possible price paths"></div>
-      <p id="reason"></p>
-    </section>
-    <section>
-      <h2>What is the water worth?</h2>
+  <div class="layout">
+    <figure>
+      <svg viewBox="0 0 560 254" role="img" aria-labelledby="flowtitle" aria-describedby="flowdesc" text-anchor="middle">
+        <title id="flowtitle">Tomorrow’s two hourly prices in NOK per MWh</title>
+        <desc id="flowdesc"></desc>
+        <g id="flow"></g>
+        <g class="price">
+          <text x="5" y="94" text-anchor="start">100</text>
+          <text x="5" y="217" text-anchor="start">0</text>
+          <text x="555" y="94" text-anchor="end">100</text>
+          <text x="555" y="217" text-anchor="end">0</text>
+        </g>
+        <text x="5" y="23" text-anchor="start">First hour</text>
+        <text x="555" y="23" text-anchor="end">Second hour</text>
+        <text x="280" y="23" fill="#505957">NOK/MWh</text>
+      </svg>
+      <figcaption>Band width shows probability. Waiting pays <span class="good">100&nbsp;NOK</span> unless <span class="bad">both prices are zero</span>.</figcaption>
+    </figure>
+    <section aria-label="Decision">
       <div class="control"><label for="price">Today’s offer</label><output id="offer" for="price"></output></div>
       <input id="price" type="range" min="0" max="120" value="60" step="1">
-      <div class="scale"><span>0 NOK/MWh</span><span>120 NOK/MWh</span></div>
-      <div class="callout" role="status">
-        <div class="tag">Highest expected sales</div>
-        <h3 id="action"></h3>
-        <p id="advantage"></p>
+      <div class="scale"><span>0</span><span>120 NOK/MWh</span></div>
+      <div class="control"><label for="pairing">Chance of two high prices</label><output id="q" for="pairing"></output></div>
+      <input id="pairing" type="range" min="0" max="50" value="25" step="1">
+      <div class="presets" role="group" aria-label="Set the chance of two high prices">
+        <button data-q="0" aria-label="Peaks apart, 0%">Peaks apart</button>
+        <button data-q="25" aria-label="Independent, 25%">Independent</button>
+        <button data-q="50" aria-label="Peaks together, 50%">Peaks together</button>
       </div>
-      <div class="meter"><div class="row"><span>Sell now</span><span id="sell"></span></div><div class="track"><i id="now"></i></div></div>
-      <div class="meter"><div class="row"><span>Wait · expected</span><span id="future"></span></div><div class="track"><i id="later"></i></div></div>
-      <p id="formula"></p>
-      <div class="rule">
-        <div class="row"><span>Plan using hourly means</span><span id="mean"></span></div>
-        <div class="row"><span>Know all prices today</span><span id="perfect"></span></div>
-        <small>Both amounts are expected sales. Perfect knowledge gives an upper bound.</small>
+      <div class="result" role="status" aria-atomic="true">
+        <h2 id="action"></h2>
+        <p id="advantage"></p>
       </div>
     </section>
   </div>
-  <details><summary>Why the value changes when the hourly forecasts stay the same</summary>
-    <p>One expensive hour is enough to sell all the water. A second expensive hour adds nothing. When both peaks arrive together, both low prices also arrive together, so waiting risks earning zero. When peaks arrive separately, there is always a buyer at 100 NOK/MWh.</p>
-    <p>With a 1 MW turbine, no inflow or spill, and an empty final reservoir, selling a fraction today gives a weighted average of the two choices. The higher expected value wins. At a tie, any split is optimal.</p>
-    <p>The mean-price rule sells today for at least 50 NOK/MWh and otherwise waits. If it waits, it picks the better hour once both prices are known. The upper bound chooses the best of all three hours on each path.</p>
+  <button id="reset" type="button" aria-label="Reset offer and probability">Reset</button>
+  <details>
+    <summary>Outcomes and decision rule</summary>
+    <div class="calculation">
+      <div>
+        <table aria-label="Two-hour price paths in NOK per MWh">
+          <thead><tr><th scope="col">Hour 1 → 2</th><th scope="col">Probability</th><th scope="col">If you wait</th></tr></thead>
+          <tbody id="paths"></tbody>
+        </table>
+        <p id="formula"></p>
+        <div class="row">Plan using hourly means<strong id="mean"></strong></div>
+        <div class="row">Perfect foresight<strong id="perfect"></strong></div>
+      </div>
+      <div>
+        <p>Let <i>q</i> be the chance of two high prices. Each hour has a 50% chance of a high price, so the chance of two zeros is also <i>q</i>. Only that outcome pays nothing if you wait.</p>
+        <p class="rule">Value of waiting = 100 × (1 − <i>q</i>) NOK</p>
+        <p>At 60 NOK/MWh today, the choices break even at 40%. Below that probability, waiting pays more on average.</p>
+        <p>The mean-price plan sells today at 50 NOK/MWh or more. Otherwise it waits and picks the higher price. Perfect foresight picks the best of all three hours.</p>
+      </div>
+    </div>
+    <p class="small">This example assumes a 1 MW turbine, no inflow, spill, costs or taxes, and an empty final reservoir. Selling part of the water today gives a weighted average of the two payoffs. At a tie, any split is optimal.</p>
   </details>
-  <footer>Synthetic example · Invented prices and probabilities · No costs, taxes or market orders</footer>
 </main>
 <script>"use strict";
 
@@ -156,6 +158,27 @@ const money = ore => (ore / 100).toFixed(ore % 100 ? 2 : 0) + " NOK";
 const patterns = document.querySelectorAll("[data-q]");
 const labels = ["100 → 100", "100 → 0", "0 → 100", "0 → 0"];
 
+// Each side has fixed 50% marginals. Allocate the inner edges to crossing paths.
+function draw(weights) {
+  const h = weights[0] * 1.44, c = weights[1] * 1.44;
+  const top = 51, bottom = 246;
+  const ribbons = [
+    [top,top,h], [top+h,bottom-h-c,c],
+    [bottom-h-c,top+h,c], [bottom-h,bottom-h,h]
+  ];
+  let art = "";
+  ribbons.forEach(([a,b,width],i) => {
+    if (width === 0) return;
+    const color = i === 3 ? "#a74924" : i === 0 ? "#19558c" : "#2b709f";
+    const d = "M54 " + a + " H143 C263 " + a + " 297 " + b + " 417 " + b +
+      " H506 v" + width + " H417 C297 " + (b+width) + " 263 " + (a+width) + " 143 " + (a+width) + " H54 Z";
+    art += '<path fill="' + color + '" stroke="white" stroke-width="1" d="' + d + '"/>';
+    if (width >= 25) art += '<text class="pct" x="98" y="' + (a + width/2 + 6) + '">' + weights[i] + '%</text>';
+  });
+  get("flow").innerHTML = art;
+  put("flowdesc", labels.map((l,i) => l + " at " + weights[i] + "%").join(". "));
+}
+
 function update() {
   const price = Number(get("price").value);
   const together = Number(get("pairing").value);
@@ -163,25 +186,24 @@ function update() {
   const sell = price * 100;
   put("q", together + "%");
   put("offer", price + " NOK/MWh");
+  get("price").setAttribute("aria-valuetext", price + " NOK per megawatt-hour");
+  get("pairing").setAttribute("aria-valuetext", together + "%");
   for (const button of patterns) {
     button.setAttribute("aria-pressed", String(Number(button.dataset.q) === together));
   }
+  draw(s.weights);
   get("paths").innerHTML = s.weights.map((weight, i) =>
-    '<div class="path' + (weight ? '' : ' off') + '"><div class="row">' +
-    '<span>' + labels[i] + '</span><span class="weight">' + weight + '%</span></div>' +
-    '<small>Waiting pays ' + (i === 3 ? '0' : '100') + ' NOK</small>' +
-    '<div class="track"><i style="width:' + weight + '%"></i></div></div>').join("");
-  put("reason", "There is a " + (100 - together) + "% chance of at least one high price and a " +
-    together + "% chance both hours pay zero.");
+    '<tr><td>' + labels[i] + '</td><td>' + weight + '%</td>' +
+    '<td>' + (i === 3 ? '0' : '100') + ' NOK</td></tr>').join("");
   put("action", {sell:"Sell now", wait:"Save the water", tie:"Either choice works"}[s.decision]);
-  put("advantage", s.decision === "tie" ? "Any split earns " + money(s.optimal) + " in expectation." :
-    "Expected advantage of " + money(Math.abs(s.wait - sell)) + " for this 1 MWh.");
-  put("sell", money(sell));
-  put("future", money(s.wait));
-  get("now").style.width = (sell / 120) + "%";
-  get("later").style.width = (s.wait / 120) + "%";
-  put("formula", "Waiting pays 100 NOK with probability " + (100 - together) +
-    "% and zero otherwise. The expected sale is " + money(s.wait) + ".");
+  const difference = money(Math.abs(s.wait - sell));
+  const value = together === 0 ? "Waiting guarantees " + money(s.wait) :
+    "Waiting is worth " + money(s.wait) + " on average";
+  const comparison = s.decision === "wait" ? " more than " : " less than ";
+  const result = s.decision === "tie" ? "Any split earns " + money(s.wait) + " in expectation." :
+    value + ", " + difference + comparison + "today’s " + money(sell) + ".";
+  put("advantage", result.replaceAll(" NOK", "\u00a0NOK"));
+  put("formula", "Wait = " + (100 - together) + "% × 100 NOK = " + money(s.wait) + ".");
   put("mean", money(s.meanPlan));
   put("perfect", money(s.perfect));
 }
@@ -190,10 +212,16 @@ for (const button of patterns) {
 }
 get("price").oninput = get("pairing").oninput = update;
 get("reset").onclick = () => {
-  get("price").value = 60;
-  get("pairing").value = 50;
+  for (const control of document.querySelectorAll("input")) control.value = control.defaultValue;
   update();
 };
+if (window === parent) document.body.classList.add("standalone");
+else {
+  get("intro").hidden = true;
+  new ResizeObserver(([entry]) => {
+    parent.postMessage({chartHeight:Math.ceil(entry.contentRect.height)}, "*");
+  }).observe(document.querySelector("main"));
+}
 update();
 </script>
 </body>

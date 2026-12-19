@@ -1,6 +1,6 @@
 "use strict";
 
-// Offline arithmetic only. Run with node tests/test_pairing_browser.cjs.
+// Offline example and arithmetic. Run with node tests/test_pairing_browser.cjs.
 const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {join} = require("node:path");
@@ -8,8 +8,10 @@ const {solve} = require("../hydropower/dependence/pairing.js");
 
 const text = path => readFileSync(join(__dirname, "..", path), "utf8").replaceAll("\r\n", "\n");
 const page = text("results/dependence/example.html");
-const source = text("hydropower/dependence/pairing.js").trim();
-assert.ok(source && page.includes(source), "stale embedded pairing math");
+const expectedPage = text("hydropower/dependence/example.html")
+  .replace("<!--pairing.js-->", () => text("hydropower/dependence/pairing.js"))
+  .replace("<!--view.js-->", () => text("hydropower/dependence/view.js"));
+assert.equal(page, expectedPage, "stale interactive example");
 
 // A linear payoff attains its maximum at a vertex. Include half-MWh splits
 // as well to check partial sales at indifference. List earlier sales first

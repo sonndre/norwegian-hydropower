@@ -12,8 +12,8 @@ In a **133-day test in central Norway (NO3)**, preserving how prices moved toget
 
 [Launch the demo](https://sonndre.github.io/norwegian-hydropower/) in your browser. It runs without an account, installation or API key.
 
-1. Choose **Price paths**. Sell 1 MWh now for 60 NOK or wait. Switching from **Peaks together** to **Peaks apart** raises the expected value of waiting from 50 to 100 NOK. Each future hour still averages 50.
-2. Return to **Overview** and select **May–Sep 2025**. Open **Daily generation and sales**. In the first two days, moving 4 MWh three hours earlier gained **4 × (343.12 − 33.74) = 1,237.52 NOK**. [Check both schedules](docs/dependence.md).
+1. Sell 1 MWh now for 60 NOK or wait? Switch from **Peaks together** to **Peaks apart**. The expected value of waiting rises from 50 to 100 NOK. Each future hour still averages 50.
+2. Follow **Norwegian case study** and select **May–Sep 2025**. Open **Daily generation and sales**. In the first two days, moving 4 MWh three hours earlier gained **4 × (343.12 − 33.74) = 1,237.52 NOK**. [Check both schedules](docs/dependence.md).
 3. Select **Winter 2024–25** and **Largest loss**. The loss on 28–29 January exceeded the entire winter deficit. [See how the other days offset it](docs/winter.md).
 
 **Offline option.** Choose **Code → Download ZIP** on GitHub, extract the archive and open `docs/index.html` with JavaScript enabled.

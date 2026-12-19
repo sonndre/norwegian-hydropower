@@ -10,7 +10,7 @@ ASSETS = Path(__file__).parent
 EXAMPLE = "results/dependence/example.html"
 # Verify the archived inputs before embedding data or executable HTML.
 INPUTS = {
-    EXAMPLE: "809b5eaab5be24c0cc7f4969838f1de1e6fcb89c7c5ad4395ef4499775c31ccc",
+    EXAMPLE: "0f618acf23fe8f0979153a5e5d0be7b18a9416109947d91730e3e169d1337bdd",
     "results/dependence/daily.csv": "6cb7b2066c6b95619c632f08fa6c1f01000bea10142c16d766e22075d523669f",
     "results/dependence/shuffled.csv": "433f7c968dae07a59d7ab10f2e477311750f650cf009b0faa22b7b1b430e8a97",
     "results/dependence/matched.csv": "a8d179afeabfb197adc71f59ce2a633f982c0e17ac29f7d4f8e936b7f4eaa0f7",
@@ -84,8 +84,7 @@ def _script_data(payload: dict | str) -> str:
 
 def render(root: Path, output: Path) -> None:
     assets = {
-        p: (ASSETS / p).read_text(encoding="utf-8")
-        for p in ("view.css", "math.js", "tabs.js", "view.js")
+        p: (ASSETS / p).read_text(encoding="utf-8") for p in ("view.css", "math.js", "view.js")
     }
     assets["evidence"] = _script_data(_evidence(root))
     assets["example"] = _script_data(checked(root, EXAMPLE))

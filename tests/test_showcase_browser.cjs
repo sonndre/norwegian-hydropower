@@ -1,17 +1,16 @@
 "use strict";
 
-// Offline arithmetic and keyboard logic. Run with node tests/test_showcase_browser.cjs.
+// Offline arithmetic and research claims. Run with node tests/test_showcase_browser.cjs.
 const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {join} = require("node:path");
 const {compare} = require("../hydropower/showcase/math.js");
-const {bindTabs} = require("../hydropower/showcase/tabs.js");
 
 const text = name => readFileSync(join(__dirname, "..", name), "utf8").replaceAll("\r\n", "\n");
 const sum = (rows, key) => rows.reduce((total, row) => total + Number(row[key]), 0);
 const page = text("docs/index.html");
 assert.ok(page.includes(text("hydropower/showcase/math.js").trim()), "stale embedded math");
-assert.ok(page.includes(text("hydropower/showcase/tabs.js").trim()), "stale tab handlers");
+assert.ok(page.includes(text("hydropower/showcase/view.js").trim()), "stale chart controls");
 const block = page.match(/<script id="evidence" type="application\/json">([\s\S]*?)<\/script>/);
 assert.ok(block, "missing showcase evidence");
 const evidence = JSON.parse(block[1]);
@@ -194,37 +193,23 @@ assert.deepEqual([flat.best, flat.worst, flat.total], [0, 0, 0]);
 assert.deepEqual([comparisons, matched], [10, 483]);
 console.log(`Showcase math verified for all ${comparisons} comparisons and ${matched} matched periods.`);
 
-// The buttons own keyboard focus. A browser handles Enter, Space and Tab natively.
-let focus;
-const tabs = [0, 1].map(index => ({
-  panel: {},
-  focus() { focus = index; },
-  setAttribute(key, value) { this[key] = value; },
-}));
-bindTabs(tabs, tab => tab.panel);
-function selected(index) {
-  assert.equal(focus, index);
-  tabs.forEach((tab, i) => {
-    assert.equal(tab.tabIndex, i === index ? 0 : -1);
-    assert.equal(tab["aria-selected"], String(i === index));
-    assert.equal(tab.panel.hidden, i !== index);
-  });
+// The text compares forecast scores and realised sales against different benchmarks.
+for (const {metrics: m} of [evidence.summer, evidence.winter]) {
+  assert.ok(m.crps_x2744 < 2744 * m.point_ticks);
+  assert.ok(m.fixed_ticks > m.mean_ticks && m.mean_ticks > m.scenario_ticks);
 }
-function press(key, expected, handled = true, modifiers = {}) {
-  let prevented = false;
-  tabs[focus].onkeydown({key, ...modifiers, preventDefault() { prevented = true; }});
-  assert.equal(prevented, handled);
-  selected(expected);
+const paired = evidence.dependence.metrics;
+assert.ok(paired.fixed_ticks > paired.scenario_ticks && paired.scenario_ticks > paired.shuffled_ticks);
+
+// Both adaptive policies made the annotated shift relative to Fixed.
+for (const policy of ["scenario", "mean"]) {
+  const days = name => evidence.winter.daily.filter(r => r.policy === name &&
+    r.day >= "2025-01-28" && r.day <= "2025-01-29");
+  const a = days(policy), b = days("fixed");
+  assert.deepEqual(a.map((d, i) => d.mwh - b[i].mwh), [-28, 28]);
+  assert.deepEqual(a.map((d, i) => d.cash_ticks - b[i].cash_ticks), [-259965200, 95336000]);
+  const report = compare(evidence.winter, policy, "fixed");
+  const loss = report.rows[report.worst];
+  assert.deepEqual([loss.start, loss.end, loss.difference_ticks],
+    ["2025-01-28", "2025-01-29", -164629200]);
 }
-tabs[0].onclick();
-selected(0);
-press("ArrowLeft", 1);
-press("ArrowRight", 0);
-press("End", 1);
-press("Home", 0);
-tabs[1].onclick();
-selected(1);
-press("Tab", 1, false);
-press("ArrowDown", 1, false);
-press("ArrowLeft", 1, false, {altKey: true});
-console.log("Showcase tab focus, visibility, wraparound and native key handling verified.");

@@ -3,116 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When should a hydropower plant save water? Try a two-hour decision, then compare simulated sales at a 10 MW plant using historical prices in central Norway.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self'">
-<title>Norwegian hydropower · Forecasts and decisions</title>
+<title>Sell now or save the water? · Norwegian hydropower · Sondre Hageland Varga</title>
 <style><!--view.css--></style>
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <div class="brand"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path fill="#80e7cf" d="M0 20 12 2l5 8 4-6 11 16-11-9-5 6-4-7zM0 22h32l-6 3H7zm9 5h15l-7 3z"/></svg>Norwegian hydropower</div>
-    <div role="tablist" aria-label="Experiments">
-      <button role="tab" id="overview-tab" aria-controls="overview" aria-selected="true">Overview</button>
-      <button role="tab" id="pairing-tab" aria-controls="pairing" aria-selected="false" tabindex="-1">Price paths</button>
-    </div>
+  <h1>Sell now or save the water?</h1>
+  <div class="byline">
+    <span>Sondre Hageland Varga</span>
+    <a href="https://github.com/sonndre/norwegian-hydropower">GitHub</a>
+    <a href="#results" id="jump">Norwegian case study</a>
   </div>
+  <p>I wanted to find out whether a more accurate electricity price forecast helps a hydropower producer decide when to sell.</p>
+  <p>Imagine you have enough water to generate 1&nbsp;MWh. Sell today or wait until you see tomorrow’s two prices and pick the better hour. Each hour is equally likely to pay 0 or 100&nbsp;NOK/MWh.</p>
 </header>
 <main>
-<div role="tabpanel" id="overview" aria-labelledby="overview-tab" tabindex="0">
-  <section class="hero">
-    <svg viewBox="0 0 640 224" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky"><stop stop-color="#102f40"/><stop offset="1" stop-color="#244f65"/></linearGradient>
-        <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#59c3bc"/><stop offset="1" stop-color="#195a70"/></linearGradient>
-        <linearGradient id="fade"><stop stop-color="#102f40"/><stop offset="1" stop-color="#102f40" stop-opacity="0"/></linearGradient>
-      </defs>
-      <path fill="url(#sky)" d="M0 0h640v224H0z"/>
-      <circle cx="441" cy="70" r="39" fill="#f8d39d"/>
-      <path fill="#47788a" d="m25 153 144-60 38 9 105-69 37 34 32-7 66 47 34-12 86-60 73 42v107H25z"/>
-      <path fill="#bddcdd" d="m249 74 63-41 37 34 32-7 36 26-33-13-11 8-30-9-21-18-5 17-13-11-37 26 17-23zM520 68l47-33 42 25-34-9-7 12-17-4-17 12 9-14z"/>
-      <path fill="#255570" d="m0 81 114-14 123 66 48-11 37-23 74 39 83-27 98-46 63 21v105H0z"/>
-      <path fill="#143e52" d="m119 159 100-49 71 34 50 14 152-38 91-42 57 28v68H119z"/>
-      <path fill="url(#sea)" d="M0 160h640v64H0z"/>
-      <path fill="#90dad2" d="M291 164h236l-174 4 60 4-109-3zm81 22 127 3-147 1zm8 17 65 1-98 2zm-201-29h103l-34 3z"/>
-      <path fill="#aecacc" d="m440 133 156-17-23 66-148-10z"/>
-      <path fill="#376375" d="m444 138 136-15-17 55-132-7z"/>
-      <path stroke="#8fb2be" stroke-width="6" d="m455 135-12 36m34-39-12 41m34-43-11 44m34-45-10 45m34-49-11 51"/>
-      <path fill="#86e1dc" d="M451 147h13l-5 20q-1 8-17 10l-14-1 14-6zm22-2h14l-6 26q-3 9-20 9l-16-1q21-3 22-12z"/>
-      <path fill="#0b3043" d="m640 47-57 47-34 40-18 36-44 11 92 8-26 7-111 13 131 15h67zM0 95l185 31 49 37 92 15-136 15 120 31H0z"/>
-      <path fill="url(#fade)" d="M0 0h285v224H0z"/>
-    </svg>
-    <div class="wrap">
-      <p class="eyebrow">NO3 &nbsp; / &nbsp; Central Norway &nbsp; · &nbsp; 10 MW reservoir</p>
-      <h1>What is a better forecast worth?</h1>
-      <p id="story"></p>
-    </div>
-  </section>
-  <div class="wrap content">
-    <noscript>Enable JavaScript to inspect the bundled study. This file works offline.</noscript>
-    <div class="filters">
-      <label>Study window
-        <select id="season">
-          <option value="winter">Winter 2024–25 · 98 days</option>
-          <option value="dependence">May–Sep 2025 · 133 days</option>
-          <option value="summer">Summer 2024 · 112 days</option>
-        </select>
-      </label>
-      <label>Gross sales comparison
-        <select id="pair">
-          <option id="mix" value="scenario shuffled" hidden disabled>Scenario − Shuffled</option>
-          <option value="scenario fixed">Scenario − Fixed</option>
-          <option value="scenario mean">Scenario − Mean</option>
-          <option value="mean fixed">Mean − Fixed</option>
-        </select>
-      </label>
-      <div class="amount" role="status"><span id="amountLabel"></span><strong id="amount"></strong></div>
-    </div>
-    <div class="layout">
-      <section class="card chart">
-        <div class="top"><h2>Where did the difference come from?</h2><span id="balance"></span></div>
-        <p>Each bar shows the difference in NOK until both reservoirs hold the same amount of water again. Select one to inspect the sales.</p>
-        <div id="plot" role="group" aria-label="Gross sales difference in NOK by period, in chronological order"></div>
-        <div class="axis"><span id="start"></span><span id="count"></span><span id="end"></span></div>
-        <input type="range" min="1" value="1" id="slider" aria-label="Inspect a matched period">
-        <div class="actions">
-          <button id="worst">Largest loss</button><button id="best">Largest gain</button><button id="first" hidden>First period</button>
-          <div class="step"><button id="prev" aria-label="Previous period">←</button><span id="position"></span><button id="next" aria-label="Next period">→</button></div>
+  <noscript>Enable JavaScript to explore the two experiments offline.</noscript>
+  <iframe id="study" title="Sell now or wait? Two hours of simulated prices." sandbox="allow-scripts"></iframe>
+  <p class="bridge">With only 1&nbsp;MWh to sell, a second high price adds nothing. Moving the peaks apart doubles the value of waiting from 50 to 100&nbsp;NOK. Each hour still averages 50&nbsp;NOK/MWh.</p>
+
+  <article id="overview" aria-labelledby="results">
+    <h2 id="results" tabindex="-1">Does a better forecast earn more?</h2>
+    <p>I simulated a 10&nbsp;MW plant using historical prices from central Norway (NO3). The model commits to a daily production schedule before it sees the prices for that day.</p>
+    <p id="story"></p>
+
+    <figure aria-labelledby="figureTitle">
+      <figcaption id="figureTitle">Difference in gross sales (NOK)</figcaption>
+      <div class="choices">
+        <label>Study window
+          <select id="season">
+            <option value="winter">Winter 2024–25 · 98 days</option>
+            <option value="dependence">May–Sep 2025 · 133 days</option>
+            <option value="summer">Summer 2024 · 112 days</option>
+          </select>
+        </label>
+        <label>Compare schedules
+          <select id="pair">
+            <option id="mix" value="scenario shuffled" hidden disabled>Scenario − Shuffled</option>
+            <option value="scenario fixed">Scenario − Fixed</option>
+            <option value="scenario mean">Scenario − Mean</option>
+            <option value="mean fixed">Mean − Fixed</option>
+          </select>
+        </label>
+        <div role="status" class="total" aria-atomic="true"><span id="amountLabel"></span><strong id="amount"></strong></div>
+      </div>
+      <p id="policyNote"></p>
+      <div id="plot" role="group" aria-label="Sales difference by period in NOK, in chronological order" aria-describedby="chartNote"></div>
+      <div class="axis"><span id="start"></span><span id="end"></span></div>
+      <p id="chartNote"></p>
+      <div class="actions">
+        <button id="worst">Largest loss</button><button id="best">Largest gain</button><button id="first" hidden>First period</button>
+        <div class="step">
+          <button id="prev" aria-label="Previous period">←</button>
+          <input type="range" min="1" value="1" id="slider" aria-label="Inspect a matched period">
+          <span id="position"></span>
+          <button id="next" aria-label="Next period">→</button>
+        </div>
+      </div>
+
+      <section class="selection" aria-labelledby="dates">
+        <h3 id="dates" aria-live="polite"></h3>
+        <div class="figures" aria-label="Selected period sales" role="group">
+          <div id="sales"></div>
+          <div class="sale net"><span>Difference</span><strong id="delta" aria-live="polite"></strong></div>
+        </div>
+        <div class="explanation">
+          <p id="dispatch" hidden></p>
+          <p id="concentration"></p>
+          <p id="volume"></p>
         </div>
       </section>
-      <section class="card detail" aria-live="polite">
-        <div class="eyebrow">Selected period</div>
-        <h2 id="dates"></h2>
-        <strong id="delta"></strong>
-        <p id="volume"></p>
-        <div id="sales"></div>
-        <p id="concentration"></p>
-        <details><summary>Daily generation and sales</summary>
-          <table aria-labelledby="dates"><thead id="head"></thead><tbody id="days"></tbody></table>
-        </details>
-      </section>
-    </div>
-    <details class="card methods">
-      <summary>How the schedules and forecast scores work</summary>
-      <div class="notes">
-        <div><h3>How the policies plan</h3><p><b>Fixed</b> keeps 4 MWh at internal midnights. <b>Mean</b> uses one forecast for tomorrow. <b>Scenario</b> considers 14 possible updates with the same hourly mean. It can adapt tomorrow’s plan to each update, but must commit to one plan for today.</p><p id="shuffle"><b>Shuffled</b> reassigns the same 14 prices within each hour to different paths. Try <b>Price paths</b> to see why it matters.</p><p>All policies start and finish at 16 MWh. Only today’s generation is counted in sales. Actual prices enter after each schedule is fixed.</p></div>
-        <div><h3>What the score measures</h3><p id="scores"></p><p>The continuous ranked probability score (CRPS) measures the distance between a forecast distribution and an observation. Lower is better. Here the observation is the next hourly <b>forecast</b>. The score says nothing directly about realized prices or how hours move together.</p></div>
-        <div><h3>What this test leaves out</h3><p id="limits"></p><p>Steady inflow supplies 4 MW into a 32 MWh reservoir. The simulation assumes constant conversion and no ramp constraints.</p></div>
-      </div>
+      <details>
+        <summary>Daily generation and sales</summary>
+        <table aria-labelledby="dates"><thead id="head"></thead><tbody id="days"></tbody></table>
+      </details>
+    </figure>
+    <details>
+      <summary>Water balance, forecast scores and limits</summary>
+      <p>The reservoir holds 32 MWh and gains 4 MWh each hour. All schedules start and finish with 16 MWh. Emptying the reservoir early can inflate a day’s revenue, so each bar ends the first time the two stocks match again.</p>
+      <p id="balance"></p>
+      <p>The continuous ranked probability score (CRPS) measures how well each hourly price distribution predicted the next forecast update. Lower is better. The score cannot tell whether prices move together across hours.</p>
+      <p id="scores"></p><p id="limits"></p>
+      <p>The model solves a linear optimisation problem each day with constant conversion efficiency and no ramp limits. Simulated gross sales exclude operating costs, taxes and market impact.</p>
     </details>
-    <footer>
-      <span>Simulated gross sales for a hypothetical plant. Costs, taxes and market impact are excluded.</span>
-      <span>NO3 prices from <a href="https://www.hvakosterstrommen.no/strompris-api" lang="nb">Hva koster strømmen?</a> · ENTSO-E · Exchange rates from Norges Bank</span>
-    </footer>
-  </div>
-</div>
-<div role="tabpanel" id="pairing" aria-labelledby="pairing-tab" hidden>
-  <iframe id="study" title="Price paths · Should you sell now or wait?" sandbox="allow-scripts"></iframe>
-</div>
+  </article>
 </main>
+<footer>
+  <p>NO3 prices via <a href="https://www.hvakosterstrommen.no/strompris-api" lang="nb">Hva koster strømmen?</a> using ENTSO-E data and Norges Bank exchange rates.</p>
+  <p>AI tools contributed to the code, tests, analysis and writing. <a href="https://github.com/sonndre/norwegian-hydropower/blob/main/docs/release.md">Reproduce the results</a></p>
+</footer>
 <script id="evidence" type="application/json"><!--evidence--></script>
 <script id="example" type="application/json"><!--example--></script>
 <script><!--math.js--></script>
-<script><!--tabs.js--></script>
 <script><!--view.js--></script>
 </body>
 </html>

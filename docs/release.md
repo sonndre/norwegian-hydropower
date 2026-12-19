@@ -4,7 +4,9 @@
 
 ## Without an installation
 
-[Open the live demo](https://sonndre.github.io/norwegian-hydropower/) or open `docs/index.html` locally with JavaScript enabled. **Overview** compares policies over three NO3 windows. Use the study and comparison menus, then the slider, arrow buttons or extreme periods. Expand **Daily generation and sales** to see the numbers behind a bar. Use Left and Right on a tab to switch between **Overview** and **Price paths**.
+[Open the live demo](https://sonndre.github.io/norwegian-hydropower/) or open `docs/index.html` locally with JavaScript enabled. Change today’s offer or the chance of two high prices. Expand **Outcomes and decision rule** to check the four probabilities and the break-even point.
+
+Follow **Norwegian case study** to compare policies over three historical windows. Choose a window and two schedules, then inspect a period using the slider, the arrow buttons or the gain and loss shortcuts. Expand **Daily generation and sales** to see the numbers behind a bar. You can use Tab to reach the controls, arrow keys to adjust sliders and Enter or Space to open the calculations.
 
 The same evidence is available as text in the [summer](../results/water/summary.md), [winter](../results/winter/summary.md) and [forecast dependence](../results/dependence/summary.md) reports. The [NO5 pilot](../results/no5-2025-02/summary.md) and [six-month holdout](../results/no5-2025-04-09/summary.md) use daily storage targets.
 
@@ -35,7 +37,7 @@ uv run --locked --offline ruff format --check .
 
 Open `build/showcase/index.html`. The [embedding tests](../tests/test_showcase.py) require the page to match the included version byte for byte. [Demo](../demo/summary.md) should report 85, 90 and 140 NOK. [Inflow](../results/inflow/summary.md) should report 153.75, 175 and 200 NOK. Both cases are synthetic.
 
-The JavaScript checks use Node.js built-ins. They verify all 483 displayed periods against the CSVs, keyboard tab behavior and 6,171 combinations of prices and probabilities in the two-hour example.
+The JavaScript checks use Node.js built-ins. They verify all 483 displayed periods against the CSVs, the January storage shift, the embedded example and 6,171 combinations of prices and probabilities.
 
 ```sh
 node tests/test_showcase_browser.cjs

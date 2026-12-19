@@ -16,15 +16,15 @@ PAGE = ROOT / "docs/index.html"
 class Controls(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.tabs = []
-        self.panels = {}
+        self.elements = {}
+        self.summaries = 0
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
-        if attributes.get("role") == "tab":
-            self.tabs.append(attributes)
-        if attributes.get("role") == "tabpanel":
-            self.panels[attributes["id"]] = attributes
+        if "id" in attributes:
+            self.elements[attributes["id"]] = (tag, attributes)
+        if tag == "summary":
+            self.summaries += 1
 
 
 class ShowcaseTest(unittest.TestCase):
@@ -38,21 +38,34 @@ class ShowcaseTest(unittest.TestCase):
         )
         self.assertIn(b"default-src 'none'", html)
         self.assertIn(b'sandbox="allow-scripts"', html)
-        for asset in ("view.js", "math.js", "tabs.js", "view.css"):
+        for asset in ("view.js", "math.js", "view.css"):
             self.assertIn((ROOT / "hydropower/showcase" / asset).read_bytes(), html)
 
-    def test_one_selected_tab_with_reciprocal_panel_labels(self):
+    def test_direct_keyboard_path_to_results_and_period_controls(self):
         controls = Controls()
         controls.feed(PAGE.read_text(encoding="utf-8"))
-        self.assertEqual([t["aria-controls"] for t in controls.tabs], ["overview", "pairing"])
-        self.assertEqual(set(controls.panels), {"overview", "pairing"})
-        for tab in controls.tabs:
-            panel = controls.panels[tab["aria-controls"]]
-            active = panel["id"] == "overview"
-            self.assertEqual(panel["aria-labelledby"], tab["id"])
-            self.assertEqual("hidden" not in panel, active)
-            self.assertEqual(tab["aria-selected"], "true" if active else "false")
-            self.assertEqual(tab.get("tabindex", "0"), "0" if active else "-1")
+        elements = controls.elements
+        jump_tag, jump = elements["jump"]
+        self.assertEqual(jump_tag, "a")
+        self.assertEqual(jump["href"], "#" + elements["overview"][1]["aria-labelledby"])
+        target_tag, target = elements[jump["href"][1:]]
+        self.assertEqual(target_tag, "h2")
+        self.assertEqual(target["tabindex"], "-1")
+        self.assertNotIn("hidden", elements["overview"][1])
+        self.assertTrue(elements["study"][1]["title"])
+        self.assertEqual(elements["slider"][1]["type"], "range")
+        for name in ("slider", "prev", "next"):
+            self.assertTrue(elements[name][1]["aria-label"])
+        self.assertEqual(controls.summaries, 2)
+
+    def test_example_has_native_controls_and_a_text_alternative(self):
+        controls = Controls()
+        controls.feed((ROOT / "results/dependence/example.html").read_text(encoding="utf-8"))
+        self.assertEqual(controls.summaries, 1)
+        for name in ("price", "pairing"):
+            self.assertEqual(controls.elements[name][1]["type"], "range")
+        self.assertEqual(controls.elements["paths"][0], "tbody")
+        self.assertEqual(controls.elements["flowdesc"][0], "desc")
 
     def test_bundled_page_matches_rebuild(self):
         with TemporaryDirectory() as tmp:
