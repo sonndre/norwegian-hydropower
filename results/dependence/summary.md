@@ -4,7 +4,7 @@
 
 **NO3 · 19 May to 28 September 2025.** Keeping the 14 historical forecast revisions together earned **5,154.74 NOK more** than shuffling their hours, or **0.404 NOK/MWh**. The simpler Fixed policy still earned **16,168.40 NOK more** than Scenario.
 
-![Forecast scores, closing targets from equal water and sales over matched periods](comparison.png)
+![Cumulative difference in simulated gross sales, Scenario minus Shuffled, at matching reservoir levels in central Norway (NO3), 19 May–28 September 2025. Scenario finished 5,154.74 NOK ahead.](comparison.png)
 
 ## One change to the forecast
 

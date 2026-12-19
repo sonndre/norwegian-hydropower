@@ -22,4 +22,6 @@ Et simulert vannkraftverk på 10 MW må bestemme hvor mye det skal produsere hve
 
 Kjør `python -S verify_portfolio.py` fra prosjektmappen. Programmet går gjennom 343 døgn og 483 perioder der to planer starter og slutter med like mye vann. Dermed får ingen av dem en fordel ved å tømme magasinet. [Veiledningen](docs/release.md) viser hvordan du kan gjenskape timeplanene med de opprinnelige prisene.
 
-Kraftverket er fiktivt. Beregningene bruker [historiske priser](DATA-SOURCES.md), fast tilsig og ingen driftskostnader. Tallene viser simulerte salgsinntekter før kostnader. KI-verktøy har bidratt vesentlig til kode, tester, analyse og tekst.
+Kraftverket er fiktivt. Beregningene bruker [historiske priser](DATA-SOURCES.md), fast tilsig og ingen driftskostnader. Tallene viser simulerte salgsinntekter før kostnader.
+
+Jeg brukte KI som støtte til programmering, testing, analyse og dokumentasjon.

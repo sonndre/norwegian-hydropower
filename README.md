@@ -4,9 +4,11 @@
 
 **When is it worth saving water for tomorrow?** This Python simulator schedules a fictional 10 MW hydropower plant using historical Norwegian electricity prices. Each policy commits today's production before seeing delivery prices. A separate calculation checks how much water it used and what the electricity sold for.
 
-In a **133-day test in central Norway (NO3)**, preserving how prices moved together across hours earned **5,154.74 NOK more** than shuffling the same forecast values within each hour. Yet a simple rule that kept 4 MWh in storage overnight earned **16,168.40 NOK more** than the intact scenarios. All three sold 12,768 MWh.
+In a **133-day test in central Norway (NO3)**, Scenario kept each 24-hour price path intact. Shuffled rearranged the same 14 forecast prices within each hour. Scenario earned **5,154.74 NOK more** than Shuffled. A simple rule that kept 4 MWh in storage overnight earned **16,168.40 NOK more** than Scenario. All three sold 12,768 MWh.
 
-![NO3 from May to September 2025. The hourly forecast scores match, but the overnight targets differ on 60 of 132 decisions.](results/dependence/comparison.png)
+![Cumulative difference in simulated gross sales in central Norway (NO3), 19 May–28 September 2025. At equal reservoir levels, Scenario trailed Shuffled by 642.40 NOK on 18 July and finished 5,154.74 NOK ahead.](results/dependence/comparison.png)
+
+The chart updates whenever both schedules leave the same amount of water in the reservoir.
 
 ## Try it in a minute
 
@@ -52,4 +54,4 @@ uv run --locked --offline python -m unittest discover
 
 Historical results are simulated gross sales before costs. The plant has constant conversion efficiency, steady inflow and a 32 MWh reservoir. Hindsight sets a ceiling. Results depend on the sample and assumptions. No live orders were placed. The public edition includes aggregate results, frozen rules and input hashes. [Restoring the original prices](docs/release.md) is optional and required for hourly repricing.
 
-AI tools contributed substantially to implementation, tests, analysis and writing. The project includes separate calculations and worked examples so readers can challenge the results.
+I used an AI-assisted workflow for coding, testing, analysis and documentation.

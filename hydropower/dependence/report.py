@@ -105,7 +105,7 @@ def summary(records, s):
 
 **NO3 · 19 May to 28 September 2025.** Keeping the 14 historical forecast revisions together earned **{nok(gap)} NOK more** than shuffling their hours, or **{rate:.3f} NOK/MWh**. The simpler Fixed policy still earned **{nok(cash["fixed"] - cash["scenario"])} NOK more** than Scenario.
 
-![Forecast scores, closing targets from equal water and sales over matched periods](comparison.png)
+![Cumulative difference in simulated gross sales, Scenario minus Shuffled, at matching reservoir levels in central Norway (NO3), 19 May–28 September 2025. Scenario finished {nok(gap)} NOK ahead.](comparison.png)
 
 ## One change to the forecast
 
