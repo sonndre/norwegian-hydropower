@@ -1,14 +1,16 @@
 # Når lønner det seg å spare vann til i morgen?
 
-[English](README.md) · [Interaktiv demo](docs/index.html) · [Regneeksempel](docs/dependence.md) · [Gjenskap analysene](docs/release.md)
+**[Åpne den interaktive demoen →](https://sonndre.github.io/norwegian-hydropower/)** · [English](README.md) · [Regneeksempel](docs/dependence.md) · [Gjenskap analysene](docs/release.md)
 
 Et simulert vannkraftverk på 10 MW må bestemme hvor mye det skal produsere hver time før det kjenner morgendagens kraftpriser. Modellen er skrevet i Python og bruker SciPy og HiGHS til lineær optimering. En egen beregning kontrollerer vannbalansen og salgsinntektene.
 
-**Prøv selv.** Velg **Code → Download ZIP** på GitHub. Pakk ut filen og åpne `docs/index.html` i nettleseren. Demoen virker uten nett og krever ingen installasjon.
+**[Prøv selv i nettleseren](https://sonndre.github.io/norwegian-hydropower/)** uten innlogging, installasjon eller API-nøkkel.
 
 1. Velg **Price paths**. Du kan selge 1 MWh for 60 kroner nå eller vente. Bytt fra **Peaks together** til **Peaks apart**. Forventet verdi av å vente går fra 50 til 100 kroner selv om forventet pris i hver enkelt time er uendret.
 2. Gå til **Overview** og velg **May–Sep 2025**. Åpne **Daily generation and sales**. Den ene planen flyttet 4 MWh fra midnatt til klokken 21 kvelden før. Det ga **4 × (343,12 − 33,74) = 1 237,52 kroner** i økt salgsinntekt.
 3. Velg **Winter 2024–25** og **Largest loss**. Se hvordan inntekten den første dagen påvirkes av hvor mye vann kraftverket sparer til den neste.
+
+**Uten nett.** Velg **Code → Download ZIP** på GitHub. Pakk ut filen og åpne `docs/index.html` i en nettleser med JavaScript aktivert.
 
 ## Tre funn
 

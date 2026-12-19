@@ -1,6 +1,6 @@
 # The value of waiting for another forecast
 
-[Compare periods](index.html) · [Full results](../results/water/summary.md) · [Study design](../studies/no3-water-v1.json) · [Saved opening decisions](../studies/no3-water-presaved.json)
+[Compare periods in the live demo](https://sonndre.github.io/norwegian-hydropower/) · [Full results](../results/water/summary.md) · [Study design](../studies/no3-water-v1.json) · [Saved opening decisions](../studies/no3-water-presaved.json)
 
 Should a producer keep more water overnight if it expects to learn something about prices tomorrow? A forecast revision can change **which hour** is most valuable even if the expected price at every hour stays the same. This study compares a forecast at the mean, 14 possible updates with that exact mean and the earlier 4 MWh overnight target.
 

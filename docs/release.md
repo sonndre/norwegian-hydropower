@@ -4,7 +4,7 @@
 
 ## Without an installation
 
-Open `docs/index.html` locally with JavaScript enabled. **Overview** compares policies over three NO3 windows. Use the study and comparison menus, then the slider, arrow buttons or extreme periods. Expand **Daily generation and sales** to see the numbers behind a bar. Use Left and Right on a tab to switch between **Overview** and **Price paths**.
+[Open the live demo](https://sonndre.github.io/norwegian-hydropower/) or open `docs/index.html` locally with JavaScript enabled. **Overview** compares policies over three NO3 windows. Use the study and comparison menus, then the slider, arrow buttons or extreme periods. Expand **Daily generation and sales** to see the numbers behind a bar. Use Left and Right on a tab to switch between **Overview** and **Price paths**.
 
 The same evidence is available as text in the [summer](../results/water/summary.md), [winter](../results/winter/summary.md) and [forecast dependence](../results/dependence/summary.md) reports. The [NO5 pilot](../results/no5-2025-02/summary.md) and [six-month holdout](../results/no5-2025-04-09/summary.md) use daily storage targets.
 

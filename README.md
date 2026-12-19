@@ -1,6 +1,6 @@
 # Norwegian hydropower under uncertainty
 
-[På norsk](LES-MEG.md) · [Interactive demo](docs/index.html) · [Worked example](docs/dependence.md) · [Reproduce the results](docs/release.md) · [Data sources](DATA-SOURCES.md)
+**[Open the interactive demo →](https://sonndre.github.io/norwegian-hydropower/)** · [På norsk](LES-MEG.md) · [Worked example](docs/dependence.md) · [Reproduce the results](docs/release.md) · [Data sources](DATA-SOURCES.md)
 
 **When is it worth saving water for tomorrow?** This Python simulator schedules a fictional 10 MW hydropower plant using historical Norwegian electricity prices. Each policy commits today's production before seeing delivery prices. A separate calculation checks how much water it used and what the electricity sold for.
 
@@ -10,11 +10,13 @@ In a **133-day test in central Norway (NO3)**, preserving how prices moved toget
 
 ## Try it in a minute
 
-On GitHub, choose **Code → Download ZIP**, extract it and open **`docs/index.html`** in a browser. The demo runs locally with JavaScript enabled. It needs no installation, API key or internet connection.
+[Launch the demo](https://sonndre.github.io/norwegian-hydropower/) in your browser. It runs without an account, installation or API key.
 
 1. Choose **Price paths**. Sell 1 MWh now for 60 NOK or wait. Switching from **Peaks together** to **Peaks apart** raises the expected value of waiting from 50 to 100 NOK. Each future hour still averages 50.
 2. Return to **Overview** and select **May–Sep 2025**. Open **Daily generation and sales**. In the first two days, moving 4 MWh three hours earlier gained **4 × (343.12 − 33.74) = 1,237.52 NOK**. [Check both schedules](docs/dependence.md).
 3. Select **Winter 2024–25** and **Largest loss**. The loss on 28–29 January exceeded the entire winter deficit. [See how the other days offset it](docs/winter.md).
+
+**Offline option.** Choose **Code → Download ZIP** on GitHub, extract the archive and open `docs/index.html` with JavaScript enabled.
 
 ## Explore the evidence
 
